@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fixer.Co | Farah</title>
+    <meta name="description" content="Smart home maintenance platform — a project by Farah.">
+    <link rel="preload" href="../../assets/farah/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../../assets/project-scenes.css">
+    <link rel="stylesheet" href="../../assets/masari/story.css">
+    <link rel="stylesheet" href="../../assets/farah/identity.css">
+    <link rel="stylesheet" href="../../assets/site-menu.css">
+    <link rel="stylesheet" href="../../assets/case-page.css">
+    <link rel="stylesheet" href="../../assets/work-transition.css">
+    <link rel="preload" href="../../assets/fixer/house.glb" as="fetch" crossorigin="anonymous">
+    <script src="../../assets/project-curtain.js"></script>
+    <script type="importmap">
+        { "imports": { "three": "../../assets/vendor/three.module.js" } }
+    </script>
+</head>
+<body class="case-page">
+    <header class="navbar site-controls case-navbar">
+        <a class="site-wordmark" href="../../#home" aria-label="Farah, home">Farah<span aria-hidden="true">.</span></a>
+        <div class="site-control-actions">
+            <a class="case-return" href="../../?back=work#projects">Back to Work</a>
+            <button class="site-menu-trigger" id="menuBtn" type="button" popovertarget="portfolio-menu" aria-controls="portfolio-menu" aria-expanded="false">
+                <span class="site-menu-text">Menu</span><span class="site-menu-symbol" aria-hidden="true"></span>
+            </button>
+        </div>
+    </header>
+    <nav class="site-menu site-menu-links" id="portfolio-menu" popover="auto" aria-label="Main navigation">
+        <a href="../../#home"><span>Home</span></a>
+        <a href="../../#about"><span>About</span></a>
+        <a href="../../?back=work#projects" aria-current="location"><span>Projects</span></a>
+        <a href="../../#experience"><span>Experience &amp; Involvement</span></a>
+        <a href="../../#skills"><span>Skills</span></a>
+        <a href="../../#contact"><span>Contact</span></a>
+    </nav>
+    <main class="projects case-experience" id="projects">
+        <article class="project-card project-fixer" id="fixer" aria-labelledby="fixer-title">
+            <div class="project-world">
+                <div class="project-image" data-scene="fixer" aria-hidden="true">
+                    <img class="case-poster" src="../../assets/work/fixer.webp" alt="" decoding="async">
+                </div>
+                <div class="masari-story">
+                    <section class="masari-chapter masari-intro" data-chapter="intro">
+                        <p class="masari-eyebrow">Smart Home Maintenance Platform</p>
+                        <h1 id="fixer-title">Fixer.Co</h1>
+                        <p>From household problems to reliable solutions, all in one place.</p>
+                        <a class="masari-start" href="#fixer-demo">Jump to live demo</a>
+                    </section>
+                    <section class="masari-chapter masari-editorial" data-chapter="overview">
+                        <p class="masari-eyebrow">Project overview</p>
+                        <h2>Home maintenance</h2>
+                        <p>Fixer.Co simplifies home maintenance by helping users request services, connect with technicians, and manage the repair journey through one digital platform.</p>
+                    </section>
+                    <section class="masari-chapter masari-editorial" data-chapter="stack">
+                        <p class="masari-eyebrow">Technology</p>
+                        <h2>Web platform</h2>
+                        <p>Built with React, JavaScript, HTML, CSS, Figma, and Cloudflare Pages.</p>
+                    </section>
+                    <section class="masari-chapter masari-trip" data-chapter="trip">
+                        <p class="masari-eyebrow">Key features</p>
+                        <ol>
+                            <li data-feature-start=".44"><strong>Explore services</strong><span>Find AC &amp; Cooling among the available home services.</span></li>
+                            <li data-feature-start=".49"><strong>Find technicians</strong><span>Compare local Fixers and choose who to book.</span></li>
+                            <li data-feature-start=".54"><strong>Submit maintenance requests</strong><span>Send your service details to the technician.</span></li>
+                            <li data-feature-start=".61"><strong>Track the request</strong><span>See when a Fixer is assigned and on the way.</span></li>
+                            <li data-feature-start=".72"><strong>Manage your bookings</strong><span>Check current and past service requests from your account.</span></li>
+                            <li data-feature-start=".825"><strong>From request to repair</strong><span>Follow the service from booking to completion.</span></li>
+                        </ol>
+                    </section>
+                    <section class="masari-chapter masari-showcase" data-chapter="showcase" aria-labelledby="fixer-demo">
+                        <div>
+                            <p class="masari-eyebrow">The live website</p>
+                            <h2 id="fixer-demo">Home repairs, organized</h2>
+                            <p>Fixer.Co turns everyday maintenance issues into a simple and organized digital experience.</p>
+                            <div class="masari-links">
+                                <a href="https://fixer-co.pages.dev/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+                            </div>
+                        </div>
+                        <figure class="masari-web fixer-web">
+                            <figcaption><span aria-hidden="true"></span>fixer-co.pages.dev</figcaption>
+                            <div class="masari-screen-area"><img src="../../assets/fixer/website.jpg" width="1600" height="868" alt="Fixer.Co homepage with the Home repairs made Smarter headline and a Fixer installing a pendant light" loading="lazy"></div>
+                        </figure>
+                    </section>
+                </div>
+            </div>
+        </article>
+    </main>
+    <footer class="case-footer">
+        <nav class="case-pagination" aria-label="More selected work">
+            <a href="../masari/"><span>← Previous project</span><strong>MASARI</strong></a>
+            <a class="case-return" href="../../?back=work#projects">Selected Work</a>
+            <a href="../atc/"><span>Next project →</span><strong>ATC</strong></a>
+        </nav>
+        <p class="case-credits"><a href="../../assets/3d-credits.html">Asset credits</a></p>
+    </footer>
+    <script defer src="../../script.js"></script>
+    <script type="module" src="../../assets/case-entry.js"></script>
+</body>
+</html>

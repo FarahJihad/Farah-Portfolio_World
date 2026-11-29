@@ -1,0 +1,229 @@
+.world-opening {
+    position: relative;
+    isolation: isolate;
+    background: var(--world-background);
+}
+
+.world-opening[data-connected] > .world-hero {
+    position: sticky;
+    top: min(0px, calc(100svh - var(--opening-hero-height, 100svh)));
+    z-index: 0;
+}
+
+.world-opening[data-connected] .world-hero-copy {
+    opacity: var(--opening-copy, 1);
+    translate: 0 var(--opening-copy-rise, 0px);
+}
+
+.world-opening[data-connected] .world-hero-stage { opacity: var(--opening-workspace, 1); }
+
+.world-opening[data-connected] > .education-world {
+    z-index: 1;
+    background: transparent;
+    pointer-events: none;
+}
+
+.world-opening[data-connected] .education-world[data-mode="scroll"] .education-frame { overflow: visible; }
+.world-opening[data-connected] .education-stage { translate: 0 var(--opening-campus-lift, 0px); }
+.world-opening[data-connected] .education-frame::before { translate: 0 var(--opening-campus-lift, 0px); }
+
+.education-world {
+    --education-nav: 80px;
+    --education-wash: rgb(179 201 222 / 26%);
+    position: relative;
+    isolation: isolate;
+    color: var(--deep-navy);
+    background: var(--world-background);
+    font-family: var(--font-primary);
+}
+
+#about.education-world { scroll-margin-top: 0; }
+
+.education-world[data-mode="scroll"] { min-height: 435vh; min-height: 435svh; }
+
+.education-world[data-mode="scroll"] .education-frame {
+    position: sticky;
+    top: var(--education-nav);
+    height: calc(100vh - var(--education-nav));
+    height: calc(100svh - var(--education-nav));
+    min-height: 22rem;
+    overflow: clip;
+}
+
+.education-frame {
+    isolation: isolate;
+    padding-inline: 7.5%;
+}
+
+.education-frame::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    content: "";
+    pointer-events: none;
+    background: radial-gradient(ellipse 54% 50% at 72% 52%, var(--education-wash), transparent 100%);
+    opacity: var(--education-glow, 0);
+}
+
+.education-stage {
+    display: none;
+    position: absolute;
+    pointer-events: none;
+    inset: 0;
+    opacity: var(--education-visual, 0);
+}
+
+.education-stage .world-art-area { inset: 0 1% 0 36%; }
+
+.education-world[data-mode="scroll"] .education-stage { display: block; }
+
+.education-stage canvas { width: 100%; height: 100%; display: block; }
+
+.education-copy {
+    color: var(--slate-blue);
+    font-size: clamp(1rem, 1.45vw, 1.25rem);
+    line-height: 1.55;
+}
+
+.education-world[data-mode="scroll"] .education-copy {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    inset-inline-start: 7.5%;
+    width: min(39vw, 39rem);
+    transform: translateY(-50%);
+}
+
+.education-kicker {
+    margin: 0 0 1.1rem;
+    font: 500 .90rem/1.35 var(--font-pixel);
+    letter-spacing: .09em;
+}
+
+.education-chapter h2, .education-years h3 {
+    max-width: 12ch;
+    margin: 0 0 1.55rem;
+    color: var(--deep-navy);
+    font: 560 clamp(2.7rem, 5.1vw, 6.1rem)/1.02 var(--font-primary);
+    letter-spacing: -.061em;
+    text-wrap: balance;
+}
+
+.education-chapter p:not(.education-kicker, .education-score, .education-university) { margin-block: .16rem; }
+.education-campus h2 { margin-block-end: 1.8rem; }
+.education-program { font-weight: 650; color: var(--deep-navy); }
+.education-college { max-width: 39ch; font-size: .88em; }
+.education-campus .education-program + .education-college { margin-block-start: .46rem; }
+.education-campus .education-university {
+    margin: .72rem 0 0;
+    font-size: .88em;
+    font-weight: 650;
+}
+.education-years h3 { margin-block-end: .58rem; }
+
+.education-score {
+    margin: 0 0 1.15rem;
+    color: var(--deep-navy);
+    white-space: nowrap;
+    font: 560 clamp(3.1rem, 6.6vw, 8rem)/1 var(--font-primary);
+    font-variant-numeric: lining-nums tabular-nums;
+    letter-spacing: -.074em;
+}
+
+.education-score span { color: var(--slate-blue); font-size: .48em; letter-spacing: -.04em; }
+
+.education-world[data-mode="scroll"] .education-chapter {
+    grid-area: 1 / 1;
+    align-self: center;
+    opacity: 0;
+    transform: translateY(.8rem);
+    pointer-events: none;
+}
+
+.education-world[data-mode="scroll"] .education-copy { display: grid; }
+.education-world[data-mode="scroll"] .education-campus {
+    opacity: var(--education-campus, 0);
+    transform: translateY(var(--education-campus-y, .8rem));
+}
+.education-world[data-mode="scroll"] .education-years {
+    opacity: var(--education-years, 0);
+    transform: translateY(var(--education-years-y, .8rem));
+}
+.education-world[data-mode="scroll"] .education-gpa {
+    opacity: var(--education-gpa, 0);
+    transform: translateY(var(--education-gpa-y, .8rem));
+}
+
+.education-world[data-mode="scroll"] .education-year-list {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.education-world:not([data-mode="scroll"]) .education-copy {
+    display: grid;
+    gap: clamp(3.5rem, 10vw, 8rem);
+    padding-block: clamp(4rem, 9vw, 8rem);
+}
+
+.education-world:not([data-mode="scroll"]) .education-year-list {
+    margin-block: 1.1rem 0;
+    padding-inline-start: 1.35rem;
+}
+
+.education-year-list [aria-current="step"] { color: var(--deep-navy); font-weight: 660; }
+
+@media (min-width: 851px) {
+    .education-world:not([data-mode="scroll"]) .education-copy {
+        grid-template-columns: 1.2fr .9fr 1fr;
+        gap: clamp(1.5rem, 4vw, 5rem);
+        align-items: center;
+    }
+}
+
+@media (max-width: 850px) {
+    .education-world { --education-nav: 70px; }
+    .education-world[data-mode="scroll"] { min-height: 415svh; }
+    .education-world[data-mode="scroll"] .education-copy {
+        top: 6%;
+        inset-inline-start: 7%;
+        width: 86%;
+        transform: none;
+    }
+    .education-world[data-mode="scroll"] .education-chapter { align-self: start; }
+    .education-stage .world-art-area { inset: 28% 0 0; }
+    .education-frame::before {
+        background: radial-gradient(ellipse 76% 40% at 52% 60%, var(--education-wash), transparent 98%);
+    }
+    .education-chapter h2, .education-years h3 {
+        max-width: 17ch;
+        font-size: clamp(2.25rem, 7vw, 4.5rem);
+        margin-bottom: .6rem;
+    }
+    .education-kicker { margin-bottom: .65rem; }
+    .education-campus h2 { margin-block-end: .95rem; }
+    .education-college { max-width: 44ch; }
+}
+
+@media (max-width: 530px) {
+    .education-stage .world-art-area { inset-block: 24% 13%; }
+    .education-copy { font-size: .97rem; }
+    .education-world[data-mode="scroll"] .education-years {
+        margin-block-start: clamp(1rem, 7.5svh, 4rem);
+    }
+    .education-score { font-size: clamp(3.6rem, 13.5vw, 5.3rem); }
+}
+
+@media (max-height: 530px) and (min-width: 560px) {
+    .education-world[data-mode="scroll"] .education-copy {
+        top: 50%;
+        width: 36%;
+        transform: translateY(-50%);
+    }
+    .education-stage .world-art-area { inset: 0 0 0 32%; }
+}

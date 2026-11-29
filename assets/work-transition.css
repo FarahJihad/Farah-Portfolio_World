@@ -1,0 +1,83 @@
+:root[data-curtain] {
+    --work-transition-blue: #345e8b;
+    --work-transition-ink: #f8fbff;
+    --work-transition-type: 600 clamp(3.9rem, 9vw, 8.2rem)/.9 var(--font-pixel);
+}
+
+:root[data-curtain-pending]::before,
+.project-curtain {
+    position: fixed;
+    z-index: 100000;
+    inset: 0;
+    color: var(--work-transition-ink);
+}
+
+:root[data-curtain-pending]::before {
+    content: "WORK";
+    display: grid;
+    place-items: center;
+    background:
+        repeating-linear-gradient(to bottom, transparent 0 calc(100% / 24 - 1px), #172d4922 calc(100% / 24 - 1px) calc(100% / 24)),
+        var(--work-transition-blue);
+    font: var(--work-transition-type);
+    letter-spacing: .10em;
+    text-indent: .10em;
+}
+
+.project-curtain {
+    display: grid;
+    grid-template-rows: repeat(24, minmax(0, 1fr));
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.project-curtain i {
+    display: block;
+    background: var(--work-transition-blue);
+    border-bottom: 1px solid #172d492c;
+    box-shadow: inset 0 1px #edf3f80d;
+}
+
+.project-curtain span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    font: var(--work-transition-type);
+    letter-spacing: .10em;
+    text-indent: .10em;
+}
+
+.project-curtain b {
+    position: absolute;
+    top: calc(50% + clamp(2.8rem, 6.4vw, 5.25rem));
+    left: 50%;
+    width: 2.5rem;
+    height: 3px;
+    translate: -50% 0;
+    background: repeating-linear-gradient(to right, #ecf5ff 0 5px, transparent 5px 10px);
+    opacity: 0;
+}
+
+.project-curtain[data-waiting][data-state="settled"] b {
+    animation: work-await 1.1s steps(5, end) infinite alternate;
+}
+
+.project-curtain[data-state="cover"] i {
+    animation: work-strip-cover 145ms var(--cover-offset) steps(13, end) both;
+}
+
+.project-curtain[data-state="reveal"] i {
+    animation: work-strip-release 216ms var(--reveal-offset) steps(16, end) both;
+}
+
+.project-curtain[data-state="cover"] span { animation: work-mark-in 120ms 102ms steps(5, end) both; }
+.project-curtain[data-state="reveal"] span { animation: work-mark-out 120ms steps(5, end) both; }
+
+@keyframes work-strip-cover { from { transform: translateX(-101%); } }
+@keyframes work-strip-release { to { transform: translateX(101%); } }
+@keyframes work-mark-in { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
+@keyframes work-mark-out { from { clip-path: inset(0); } to { clip-path: inset(0 0 100%); } }
+@keyframes work-await { from { opacity: .12; clip-path: inset(0 88% 0 0); } to { opacity: .68; clip-path: inset(0); } }
+
+:root[data-work-restoring] .selected-work .work-frame { visibility: hidden; }

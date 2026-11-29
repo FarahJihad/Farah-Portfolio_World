@@ -1,0 +1,195 @@
+:is(.project-masari, .project-fixer, .project-atc, .project-pixi) {
+    --masari-ink: #234453;
+    --masari-paper: #f7f8f4;
+    --masari-page: clamp(1.25rem, 6vw, 6rem);
+    --scene-path: 405svh;
+}
+.project-fixer { --masari-ink: #15384f; --fixer-green: #276e5b; }
+.project-atc { --masari-ink: #18334a; --atc-steel: #365a74; --atc-paper: #f2f6f7; --handoff-layer: 3; }
+.project-pixi { --masari-ink: #40294f; --handoff-layer: 4; --scene-path: 495svh; }
+:is(.project-fixer, .project-atc, .project-pixi) .project-world {
+    color: var(--masari-ink);
+    border-block-start: 0;
+    background: var(--white);
+}
+:is(.project-fixer, .project-atc, .project-pixi) .project-image {
+    background: radial-gradient(ellipse at 57% 50%, #edf5ef, #e9f1ed 67%, var(--white));
+}
+.project-atc .project-world { background: var(--atc-paper); }
+.project-atc .project-image { background: radial-gradient(ellipse 61% 67% at 65% 55%, #d5e2e8, #e8eff2 61%, transparent); }
+.project-fixer .masari-eyebrow { color: var(--fixer-green); }
+.project-fixer .masari-chapter > p:not(.masari-eyebrow), .project-fixer .masari-trip li span { color: #355465; }
+.project-atc .masari-eyebrow { color: var(--atc-steel); }
+.project-pixi .masari-eyebrow { color: #725185; }
+.project-pixi .project-image {
+    background: radial-gradient(ellipse 58% 53% at 65% 57%, #eadef1, #f5edf7 53%, transparent 100%);
+}
+.project-atc .masari-chapter > p:not(.masari-eyebrow), .project-atc .masari-trip li span,
+.project-atc .masari-showcase > div > p:not(.masari-eyebrow) { color: #334654; }
+.project-atc .masari-links a:hover { background: var(--atc-steel); border-color: var(--atc-steel); }
+
+.project-worlds .project-marker, .project-marker {
+    min-height: auto;
+    background: linear-gradient(158deg, var(--white), var(--scene-background));
+    border-top: 1px solid #52677f26;
+    color: var(--scene-accent);
+}
+.project-marker-inner { padding: clamp(3rem, 10vh, 7rem) clamp(1.25rem, 8vw, 8rem); }
+.project-marker h3 { font: 500 clamp(3rem, 10vw, 8rem)/1 var(--font-primary); letter-spacing: -.055em; }
+.project-marker h3 + p { margin: .75rem 0 1rem; max-width: 28rem; }
+.project-marker a { padding-bottom: .2rem; border-bottom: 1px solid currentColor; font-weight: 650; }
+.project-masari .project-world {
+    background: radial-gradient(ellipse at 67% 47%, #f7f8f0, #e2e9e4 77%, #dce5e2);
+    color: var(--masari-ink);
+}
+.masari-story { padding: clamp(2rem, 6vh, 4rem) var(--masari-page); }
+.masari-chapter { max-width: 35rem; }
+.masari-chapter + .masari-chapter { margin-top: 2.75rem; }
+.masari-eyebrow {
+    color: #355860;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .19em;
+    text-transform: uppercase;
+    margin-bottom: .6rem;
+}
+.masari-chapter h1, .masari-chapter h2:not(.masari-eyebrow) {
+    font: 570 clamp(2.15rem, 4.2vw, 4.35rem)/.99 var(--font-primary);
+    letter-spacing: -.05em;
+    margin-bottom: .62rem;
+    text-wrap: balance;
+}
+.masari-chapter > p:not(.masari-eyebrow), .masari-showcase > div > p:not(.masari-eyebrow) {
+    max-width: 28rem;
+    color: #304950;
+    font-size: clamp(.95rem, 1.4vw, 1.08rem);
+    line-height: 1.55;
+}
+.masari-start {
+    display: inline-block;
+    margin-top: .95rem;
+    padding: .15rem 0;
+    font-size: .87rem;
+    font-weight: 700;
+    border-bottom: 1px solid #596e7268;
+}
+.masari-start:focus-visible, .masari-links a:focus-visible { outline: 2px solid #52677f; outline-offset: 4px; }
+.masari-trip ol { list-style: none; }
+.masari-trip li { border-top: 1px solid #25454e50; padding: .58rem .1rem .57rem; }
+.masari-trip li strong { font: 610 clamp(1.25rem, 2.45vw, 2.13rem)/1.14 var(--font-primary); letter-spacing: -.035em; }
+.masari-trip li span { display: block; color: #304950; margin-top: .33rem; font-size: .92rem; line-height: 1.5; }
+.masari-links { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin-top: 1.15rem; }
+.masari-links a { padding: .53rem 1rem; border: 1px solid var(--masari-ink); border-radius: 999px; font-size: .88rem; font-weight: 700; }
+.masari-links a:first-child { background: var(--masari-ink); color: #fffdf8; }
+.masari-links a:hover { background: #52677f; color: #fffdf8; }
+.footer-asset-link { display: block; width: fit-content; margin: .3rem auto 0; color: inherit; font-size: .75rem; text-decoration: underline; text-underline-offset: .17em; }
+.masari-web { overflow: hidden; width: min(100%, 46rem); margin: 1.2rem 0 0; border: 1px solid #6e858758; border-radius: .85rem; background: #fff; box-shadow: 0 1.2rem 3rem #263f4425; }
+.masari-web figcaption { display: flex; align-items: center; gap: .65rem; padding: .55rem 1rem; background: #f0f3f0; color: #496065; font-size: .79rem; }
+.masari-web figcaption span { width: .5rem; height: .5rem; border-radius: 50%; background: #708d8a; }
+.masari-screens { min-width: 0; border: 0; padding: .39rem .65rem .65rem; }
+.masari-screens button {
+    display: inline-block;
+    margin: .05rem .2rem .45rem 0;
+    padding: .3rem .53rem;
+    border: 0;
+    border-radius: .35rem;
+    background: transparent;
+    color: #405960;
+    font-size: .78rem;
+    font-weight: 650;
+    cursor: pointer;
+}
+.masari-screens button[aria-pressed="true"] { background: #e4ebe7; color: var(--masari-ink); }
+.masari-screens button:focus-visible { outline: 2px solid #52677f; outline-offset: 1px; }
+.masari-screen-area { width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: .38rem; background: #f0f3f0; }
+.masari-screen-area img { width: 100%; height: 100%; object-fit: contain; object-position: center top; }
+.masari-screen-area img[hidden] { display: none; }
+
+.project-worlds :is(.project-masari, .project-fixer, .project-atc, .project-pixi):not(.masari-enhanced, .masari-awaiting) .project-world {
+    position: relative;
+    height: auto;
+    overflow: visible;
+}
+.project-worlds :is(.project-masari, .project-fixer, .project-atc, .project-pixi):not(.masari-enhanced, .masari-awaiting) { min-height: auto; }
+.project-worlds :is(.project-masari, .project-fixer, .project-atc, .project-pixi):not(.masari-enhanced, .masari-awaiting) .project-image { position: relative; height: clamp(13rem, 42vh, 28rem); }
+:is(.project-fixer, .project-atc, .project-pixi):not(.masari-enhanced, .masari-awaiting) .project-image { display: none; }
+.project-worlds :is(.project-masari, .project-fixer, .project-atc, .project-pixi):is(.masari-enhanced, .masari-awaiting) { min-height: calc(var(--scene-height) + var(--scene-path)); }
+:is(.project-masari, .project-fixer, .project-atc, .project-pixi):is(.masari-enhanced, .masari-awaiting) .masari-story { position: absolute; inset: 0; padding: 0; pointer-events: none; }
+:is(.masari-enhanced, .masari-awaiting) .masari-chapter {
+    position: absolute;
+    inset: clamp(1.45rem, 5.1vh, 3.9rem) auto auto var(--masari-page);
+    width: min(26vw, 26rem);
+    margin: 0;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(.7rem);
+}
+.masari-awaiting .masari-intro { visibility: visible !important; opacity: 1 !important; transform: none !important; }
+.masari-enhanced .masari-chapter.is-current {
+    visibility: visible;
+    opacity: var(--beat-opacity, 1);
+    transform: translateY(var(--beat-shift, 0px));
+    z-index: 1;
+    transition: none;
+}
+.masari-enhanced .masari-intro { max-width: 32rem; }
+.masari-editorial { max-width: 24rem; }
+.masari-enhanced .masari-chapter a { pointer-events: auto; }
+.masari-enhanced .masari-screens button { pointer-events: auto; }
+.masari-enhanced .masari-intro :is(h1, h2) { font-size: clamp(2.65rem, 5.6vw, 5.5rem); line-height: .93; white-space: nowrap; }
+.masari-enhanced .masari-intro :is(h1, h2) span { display: inline-block; opacity: var(--letter-opacity, 1); transform: translateY(var(--letter-shift, 0)); }
+.masari-enhanced .masari-trip { max-width: 26rem; }
+.masari-enhanced .masari-trip li { display: none; }
+.masari-enhanced .masari-trip li.is-feature { display: block; }
+.masari-enhanced .masari-showcase {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, .69fr) minmax(0, 1.31fr);
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    gap: clamp(1rem, 4vw, 4.25rem);
+    padding: 1rem var(--masari-page);
+    background: linear-gradient(155deg, #faf9f3, #e4ebe6);
+}
+.masari-enhanced .masari-web { margin: 0; }
+.masari-enhanced .masari-screen-area { max-height: 54svh; }
+
+@media (max-width: 750px) {
+    :is(.project-masari, .project-fixer, .project-atc, .project-pixi) { --scene-path: 378svh; }
+    .project-pixi { --scene-path: 460svh; }
+    :is(.masari-enhanced, .masari-awaiting) .masari-chapter { inset-block-start: 1.15rem; width: min(25rem, calc(100% - var(--masari-page) * 2)); }
+    .masari-enhanced .masari-intro :is(h1, h2) { font-size: clamp(2.65rem, 10vw, 4rem); margin-bottom: .55rem; }
+    .masari-enhanced .masari-chapter h2:not(.masari-eyebrow) { font-size: clamp(1.95rem, 6.85vw, 3.25rem); margin-bottom: .45rem; }
+    .masari-enhanced .masari-chapter > p:not(.masari-eyebrow), .masari-showcase > div > p:not(.masari-eyebrow) { line-height: 1.44; font-size: .9rem; }
+    .masari-eyebrow { font-size: .68rem; margin-bottom: .35rem; }
+    .masari-enhanced .masari-showcase { grid-template-columns: 1fr; align-content: start; width: 100%; gap: .75rem; inset: 0; padding-block: .8rem; overflow-y: auto; }
+    .masari-enhanced .masari-showcase h2 br { display: none; }
+    .masari-enhanced .masari-links { margin-top: .62rem; }
+    .masari-enhanced .masari-screen-area { max-height: 38svh; }
+}
+
+:is(.project-atc, .project-pixi).masari-enhanced .masari-showcase { background: transparent; }
+:is(.project-atc, .project-pixi).masari-enhanced .masari-showcase > div { max-width: min(25rem, 26vw); }
+@media (max-width: 750px) {
+    :is(.project-atc, .project-pixi).masari-enhanced .masari-showcase > div { max-width: 25rem; }
+}
+.project-fixer .masari-chapter.masari-showcase {
+    max-width: none;
+    background: radial-gradient(ellipse 62% 56% at 60% 52%, #e9f4ef, transparent), var(--white);
+}
+.project-fixer .masari-showcase p:not(.masari-eyebrow) { color: #355465; }
+.project-fixer .masari-links a:hover { background: var(--fixer-green); border-color: var(--fixer-green); }
+.fixer-web { background: #edf5f0; border-color: #aecac0; box-shadow: 0 1.2rem 3rem #16384e26; }
+.fixer-web figcaption { color: var(--masari-ink); background: #edf5f0; }
+.fixer-web figcaption span { background: #48a98b; }
+.fixer-web .masari-screen-area { aspect-ratio: 1600 / 868; border-radius: 0; background: #17364b; }
+.fixer-web .masari-screen-area img { display: block; object-fit: cover; }
+
+.masari-chapter.masari-editorial h4:not(.masari-eyebrow) {
+    font-size: clamp(2.25rem, 4.25vw, 3.65rem);
+    letter-spacing: -.045em;
+    line-height: 1.02;
+    margin-bottom: .65rem;
+}
+.masari-editorial > p:not(.masari-eyebrow) { max-width: 21rem; }

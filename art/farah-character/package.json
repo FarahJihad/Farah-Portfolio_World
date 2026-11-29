@@ -1,0 +1,12 @@
+{
+  "name": "farah-character",
+  "private": true,
+  "scripts": {
+    "build": "node export.mjs .farah-uncompressed.glb && gltf-transform optimize .farah-uncompressed.glb ../../assets/farah/farah-stylized.glb --compress meshopt --texture-compress webp --texture-size 512 --simplify false --instance false --join false --flatten false --palette false"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "4.5.1",
+    "@napi-rs/canvas": "1.2.1",
+    "three": "0.187.0"
+  }
+}

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MASARI | Farah</title>
+    <meta name="description" content="University transportation system — a project by Farah.">
+    <link rel="preload" href="../../assets/farah/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../../assets/project-scenes.css">
+    <link rel="stylesheet" href="../../assets/masari/story.css">
+    <link rel="stylesheet" href="../../assets/farah/identity.css">
+    <link rel="stylesheet" href="../../assets/site-menu.css">
+    <link rel="stylesheet" href="../../assets/case-page.css">
+    <link rel="stylesheet" href="../../assets/work-transition.css">
+    <link rel="preload" href="../../assets/masari/bus.glb" as="fetch" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/masari/campus.glb" as="fetch" crossorigin="anonymous">
+    <script src="../../assets/project-curtain.js"></script>
+    <script type="importmap">
+        { "imports": { "three": "../../assets/vendor/three.module.js" } }
+    </script>
+</head>
+<body class="case-page">
+    <header class="navbar site-controls case-navbar">
+        <a class="site-wordmark" href="../../#home" aria-label="Farah, home">Farah<span aria-hidden="true">.</span></a>
+        <div class="site-control-actions">
+            <a class="case-return" href="../../?back=work#projects">Back to Work</a>
+            <button class="site-menu-trigger" id="menuBtn" type="button" popovertarget="portfolio-menu" aria-controls="portfolio-menu" aria-expanded="false">
+                <span class="site-menu-text">Menu</span><span class="site-menu-symbol" aria-hidden="true"></span>
+            </button>
+        </div>
+    </header>
+    <nav class="site-menu site-menu-links" id="portfolio-menu" popover="auto" aria-label="Main navigation">
+        <a href="../../#home"><span>Home</span></a>
+        <a href="../../#about"><span>About</span></a>
+        <a href="../../?back=work#projects" aria-current="location"><span>Projects</span></a>
+        <a href="../../#experience"><span>Experience &amp; Involvement</span></a>
+        <a href="../../#skills"><span>Skills</span></a>
+        <a href="../../#contact"><span>Contact</span></a>
+    </nav>
+    <main class="projects case-experience" id="projects">
+        <article class="project-card project-masari" id="masari" aria-labelledby="masari-title">
+            <div class="project-world">
+                <div class="project-image" data-scene="masari" aria-hidden="true">
+                    <img class="case-poster" src="../../assets/work/masari.webp" alt="" decoding="async">
+                </div>
+                <div class="masari-story">
+                    <section class="masari-chapter masari-intro" data-chapter="intro">
+                        <p class="masari-eyebrow">University Transportation System</p>
+                        <h1 id="masari-title">MASARI</h1>
+                        <p>A smarter and smoother way to manage university transportation.</p>
+                        <a class="masari-start" href="#masari-demo">Jump to live demo</a>
+                    </section>
+                    <section class="masari-chapter masari-editorial" data-chapter="stack">
+                        <p class="masari-eyebrow">Technology</p>
+                        <h2>Web platform</h2>
+                        <p>Built with HTML, CSS, JavaScript, Node.js, Express, and MySQL.</p>
+                    </section>
+                    <section class="masari-chapter masari-editorial" data-chapter="overview">
+                        <p class="masari-eyebrow">Project overview</p>
+                        <h2>Campus bus booking</h2>
+                    </section>
+                    <section class="masari-chapter masari-trip" data-chapter="trip">
+                        <p class="masari-eyebrow">From the stop to your seat</p>
+                        <ol>
+                            <li><strong>Student login</strong><span>Access the student transportation experience.</span></li>
+                            <li><strong>Bus booking</strong><span>Choose a route and reserve a seat.</span></li>
+                            <li><strong>Routes and trips</strong><span>Follow the journey between campus stops.</span></li>
+                            <li><strong>Lost &amp; Found</strong><span>Report items left behind on a trip.</span></li>
+                            <li><strong>Ratings and feedback</strong><span>Share feedback about the ride.</span></li>
+                            <li><strong>Contact and support</strong><span>Reach the team with service questions.</span></li>
+                        </ol>
+                    </section>
+                    <section class="masari-chapter masari-showcase" data-chapter="showcase" aria-labelledby="masari-demo">
+                        <div>
+                            <p class="masari-eyebrow">The live website</p>
+                            <h2 id="masari-demo">Take the <br>next bus</h2>
+                            <p>MASARI brings transportation, booking, and student interaction into one organized digital experience.</p>
+                            <div class="masari-links">
+                                <a href="https://shatha49.github.io/masary/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+                            </div>
+                        </div>
+                        <figure class="masari-web">
+                            <figcaption><span aria-hidden="true"></span>shatha49.github.io/masary</figcaption>
+                            <div class="masari-screens" role="group" aria-label="MASARI website screenshots">
+                                <button type="button" data-screenshot="home" aria-pressed="true">Home</button>
+                                <button type="button" data-screenshot="booking" aria-pressed="false">Seat booking</button>
+                                <div class="masari-screen-area">
+                                    <img data-shot="home" src="../../assets/masari/website-home.jpg" alt="MASARI homepage with the campus bus and Book Your Ticket link" loading="lazy">
+                                    <img data-shot="booking" src="../../assets/masari/website-booking.jpg" alt="MASARI booking interface with route selection, the next bus, and available seats" loading="lazy" hidden>
+                                </div>
+                            </div>
+                        </figure>
+                    </section>
+                </div>
+            </div>
+        </article>
+    </main>
+    <footer class="case-footer">
+        <nav class="case-pagination" aria-label="More selected work">
+            <a href="../pixi/"><span>← Previous project</span><strong>PIXI</strong></a>
+            <a class="case-return" href="../../?back=work#projects">Selected Work</a>
+            <a href="../fixer/"><span>Next project →</span><strong>Fixer.Co</strong></a>
+        </nav>
+        <p class="case-credits"><a href="../../assets/3d-credits.html">Asset credits</a></p>
+    </footer>
+    <script defer src="../../script.js"></script>
+    <script type="module" src="../../assets/case-entry.js"></script>
+</body>
+</html>

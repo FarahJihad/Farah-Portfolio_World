@@ -1,0 +1,116 @@
+.case-page .case-navbar {
+    background: transparent;
+    border: 0;
+    backdrop-filter: none;
+    pointer-events: none;
+}
+
+.case-navbar a {
+    pointer-events: auto;
+    text-shadow: 0 1px 8px rgb(247 250 252 / 85%);
+}
+.case-navbar .case-return {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-shadow: 0 0 7px #f6f9fb, 0 0 2px #f6f9fb;
+}
+
+.case-experience {
+    --scene-height: 100svh;
+    padding: 0;
+}
+
+.case-experience .project-world { border-block-start: 0; }
+.case-experience.project-worlds .project-world { top: 0; }
+
+.case-experience .project-image > .case-poster {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 47%;
+    padding: 0;
+}
+
+.case-experience:not(.project-worlds) .project-image {
+    display: block;
+    height: clamp(15rem, 54svh, 36rem);
+}
+
+.case-experience:not(.project-worlds) .masari-story { padding-block-start: 1rem; }
+
+.case-experience :is(.masari-enhanced, .masari-awaiting) .masari-chapter:not(.masari-showcase) {
+    inset-block-start: calc(var(--nav-height) + clamp(.8rem, 3.7svh, 2.6rem));
+    width: min(28vw, 26rem);
+}
+
+.case-experience .masari-enhanced .masari-intro :is(h1, h2) {
+    font-size: clamp(2.7rem, 5.2vw, 5rem);
+}
+
+.case-experience .masari-enhanced .masari-editorial h2:not(.masari-eyebrow) {
+    font-size: clamp(2.15rem, 3.85vw, 3.9rem);
+}
+
+.case-experience .project-atc {
+    --masari-ink: #233948;
+    --atc-steel: #365a74;
+    --atc-company-blue: #295b9e;
+    --atc-paper: #f3f6f7;
+}
+
+.case-experience .project-atc .masari-eyebrow { color: var(--atc-company-blue); }
+.case-experience .project-atc .masari-intro span { color: inherit; }
+.case-experience .project-atc .masari-links a { background: var(--atc-company-blue); border-color: var(--atc-company-blue); }
+.case-experience .project-atc .masari-links a:hover { background: var(--atc-steel); border-color: var(--atc-steel); }
+
+.case-return {
+    color: var(--slate-blue);
+    font-size: .95rem;
+    font-weight: 650;
+    text-decoration: underline;
+    text-decoration-color: rgb(51 78 112 / 30%);
+    text-underline-offset: .33em;
+}
+
+.case-return:hover, .case-return:focus-visible { text-decoration-color: currentColor; }
+
+.case-footer {
+    padding: clamp(.82rem, 2.1vw, 1.45rem) 7.5%;
+    border-top: 1px solid #91aac44d;
+    background: var(--world-background);
+    color: var(--deep-navy);
+}
+
+.case-pagination { width: 100%; display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.5rem; align-items: center; }
+.case-pagination a { color: inherit; min-height: 44px; align-content: center; text-decoration: none; }
+.case-pagination a:last-child { text-align: right; }
+.case-pagination a:is(:hover, :focus-visible) strong { text-decoration: underline; text-underline-offset: .2em; }
+.case-pagination strong { display: block; font-size: clamp(1.04rem, 2.5vw, 1.48rem); letter-spacing: -.055em; font-weight: 620; }
+.case-pagination span { font: 550 .8rem/1.24 var(--font-pixel); }
+.case-credits { margin: .8rem 0 0; text-align: right; }
+.case-credits a { color: var(--slate-blue); font-size: .76rem; text-underline-offset: .21em; }
+.case-page a:focus-visible { outline: 2px solid #51779d; outline-offset: 5px; }
+
+@media (max-width: 540px) {
+    .case-return { font-size: .91rem; }
+}
+@media (max-width: 800px) {
+    .case-pagination { gap: .65rem; }
+    .case-pagination .case-return { font-size: .8rem; text-align: center; }
+}
+
+@media (max-width: 750px) {
+    .case-experience :is(.masari-enhanced, .masari-awaiting) .masari-chapter:not(.masari-showcase) {
+        inset-block-start: calc(var(--nav-height) + .9rem);
+        width: min(26rem, calc(100% - var(--masari-page) * 2));
+    }
+    .case-experience .masari-enhanced .masari-intro :is(h1, h2) {
+        font-size: clamp(2.65rem, 10vw, 4rem);
+    }
+    .case-experience .masari-enhanced .masari-editorial h2:not(.masari-eyebrow) {
+        font-size: clamp(1.95rem, 6.85vw, 3.25rem);
+    }
+    .case-experience .masari-enhanced .masari-showcase { padding-block-start: calc(var(--nav-height) + .8rem); }
+}

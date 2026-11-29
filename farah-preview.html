@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Review Farah's portfolio colors, typography, and reusable 3D character.">
+    <title>Farah | Character &amp; Visual Identity</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..700&amp;display=swap">
+    <link rel="stylesheet" href="assets/farah/identity.css">
+    <link rel="stylesheet" href="assets/farah/preview.css">
+    <script type="importmap">
+        { "imports": { "three": "./assets/vendor/three.module.js" } }
+    </script>
+    <script type="module" src="assets/farah/preview.js"></script>
+</head>
+<body class="identity-preview">
+    <header class="review-header review-width">
+        <a class="review-logo" href="./">Farah<span>.</span></a>
+        <a class="review-back" href="./"><span aria-hidden="true">←</span> Portfolio</a>
+    </header>
+    <main>
+        <section class="review-hero review-width" aria-labelledby="review-title">
+            <div class="review-intro">
+                <p class="review-label">Character motion preview</p>
+                <h1 id="review-title">Meet Farah<span>.</span></h1>
+                <p class="review-lede">See how Farah moves, from a quick wave to a quiet moment with her laptop or a cup of coffee.</p>
+            </div>
+            <figure class="review-figure">
+                <div class="review-stage" data-preview-stage data-state="loading">
+                    <canvas aria-label="Rotatable 3D preview of Farah" tabindex="0" aria-describedby="review-orbit-help"></canvas>
+                    <p class="review-status" data-preview-status role="status">Loading Farah…</p>
+                </div>
+                <figcaption id="review-orbit-help"><span aria-hidden="true">↔</span> Drag or use the arrow keys to rotate</figcaption>
+            </figure>
+            <div class="review-controls">
+                    <fieldset>
+                        <legend>Camera</legend>
+                        <div class="review-options">
+                            <button type="button" data-view="body" aria-pressed="true" disabled>Full body</button>
+                            <button type="button" data-view="portrait" aria-pressed="false" disabled>Portrait</button>
+                        </div>
+                    </fieldset>
+                    <fieldset>
+                        <legend>Motion</legend>
+                        <div class="review-options">
+                            <button type="button" data-motion="Stand" aria-pressed="true" disabled>Stand</button>
+                            <button type="button" data-motion="Wave" aria-pressed="false" disabled>Wave</button>
+                            <button type="button" data-motion="Work" aria-pressed="false" disabled>Work at laptop</button>
+                            <button type="button" data-motion="Coffee" aria-pressed="false" disabled>Coffee</button>
+                            <button type="button" data-motion="Walk" aria-pressed="false" disabled>Walk</button>
+                            <button type="button" data-pause disabled>Pause</button>
+                        </div>
+                    </fieldset>
+            </div>
+        </section>
+        <section class="review-palette review-width" aria-labelledby="palette-title">
+            <div class="review-section-heading">
+                <h2 id="palette-title">The blue palette</h2>
+                <p>Space Grotesk for the portfolio. <span class="review-pixel">Pixelify Sans</span> for small details.</p>
+            </div>
+            <ul class="review-swatches">
+                <li><div style="--swatch:var(--cloud-white)"></div><strong>Cloud White</strong><code>#F5F7FA</code></li>
+                <li><div style="--swatch:var(--ice-blue)"></div><strong>Ice Blue</strong><code>#DFEAF3</code></li>
+                <li><div style="--swatch:var(--powder-blue)"></div><strong>Powder Blue</strong><code>#B3C9DE</code></li>
+                <li><div style="--swatch:var(--dusty-blue)"></div><strong>Dusty Blue</strong><code>#7896B8</code></li>
+                <li><div style="--swatch:var(--slate-blue)"></div><strong>Slate Blue</strong><code>#334E70</code></li>
+                <li><div style="--swatch:var(--deep-navy)"></div><strong>Deep Navy</strong><code>#172D49</code></li>
+            </ul>
+        </section>
+        <section class="review-objects review-width" aria-labelledby="objects-title">
+            <div class="review-section-heading">
+                <h2 id="objects-title">Personal objects</h2>
+                <p>Select an object to inspect its 3D model.</p>
+            </div>
+            <div class="review-object-list" data-object-list></div>
+            <figure class="review-object-figure" data-object-figure hidden>
+                <div class="review-stage review-object-stage" data-object-stage data-state="loading">
+                    <canvas aria-label="Rotatable 3D object" tabindex="0"></canvas>
+                    <p class="review-status" data-object-status role="status"></p>
+                </div>
+                <figcaption>Drag or use the arrow keys to rotate</figcaption>
+            </figure>
+        </section>
+    </main>
+    <footer class="review-footer review-width">
+        <a href="./">Back to portfolio</a>
+        <details>
+            <summary>Asset credits and licenses</summary>
+            <ul>
+                <li><a href="https://sketchfab.com/3d-models/free-stylized-cartoon-girl-rigged-character-dcaa822909ae4e04ad7eb85bc371a8c4">Free Stylized Cartoon Girl Rigged Character</a> by <a href="https://sketchfab.com/Canino3d">Canino3d</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Adapted with a new outfit, brown hair, and motion clips on the original rig.</li>
+                <li><a href="https://tevy.dev/">Tevy</a>, Innerscene’s <a href="https://www.innerscene.com/tools/library/3d-parts/open-notes-stationery-b40f246f">sketchbook</a> and <a href="https://www.innerscene.com/tools/library/3d-parts/daypack-travel-storage-95695502">daypack</a>, and <a href="https://grab3d.com/models/props/pencil/">Grab3D’s pencil</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+                <li><a href="assets/farah/fonts/pixelify-sans-OFL.txt">Pixelify Sans license</a></li>
+            </ul>
+        </details>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,152 @@
+@font-face {
+    font-family: "DM Sans";
+    src: url("fonts/dm-sans.woff2") format("woff2");
+    font-weight: 400 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Pixelify Sans";
+    src: url("fonts/pixelify-sans.woff2") format("woff2");
+    font-weight: 400 700;
+    font-display: swap;
+}
+
+:root {
+    --cloud-white: #f5f7fa;
+    --ice-blue: #dfeaf3;
+    --powder-blue: #b3c9de;
+    --dusty-blue: #7896b8;
+    --slate-blue: #334e70;
+    --deep-navy: #172d49;
+    --font-primary: "DM Sans", system-ui, sans-serif;
+    --font-pixel: "Pixelify Sans", ui-monospace, monospace;
+    --world-background: #edf3f8;
+    --display-tracking: -.062em;
+    --editorial-kicker: .10em;
+
+    --cream: var(--cloud-white);
+    --cream-dark: var(--ice-blue);
+    --green: var(--dusty-blue);
+    --green-dark: var(--deep-navy);
+    --green-soft: var(--ice-blue);
+    --rose: var(--slate-blue);
+    --rose-dark: var(--deep-navy);
+    --rose-light: var(--powder-blue);
+    --taupe: var(--slate-blue);
+    --white: var(--cloud-white);
+    --text: var(--deep-navy);
+    --shadow: rgb(23 45 73 / 8%);
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--cloud-white);
+    color: var(--deep-navy);
+}
+
+.portfolio-home :is(.world-hero h1, .education-copy h2, .work-text h3, .experience-heading h2, .skills-copy h2, .contact-story h2) {
+    letter-spacing: var(--display-tracking);
+}
+.portfolio-home :is(.world-hero-kicker, .education-kicker, .work-kicker, .experience-kicker, .skills-kicker, .contact-kicker) {
+    letter-spacing: var(--editorial-kicker);
+}
+
+html:has(.portfolio-home) { scroll-padding-top: 80px; overflow-x: hidden; }
+.portfolio-home { overflow-x: clip; overflow-anchor: none; }
+
+:is(.intro-title, .logo, .hero h1, .section-title h2, .about-card h3,
+    .about-text .intro-text, .gpa-box strong, .skill-card h3, .timeline-content h3,
+    .contact-box h2, .footer-logo) {
+    font-family: var(--font-primary);
+}
+
+.intro-screen {
+    background: var(--deep-navy);
+    color: var(--cloud-white);
+}
+
+.intro-year {
+    font-family: var(--font-pixel);
+    color: var(--powder-blue);
+}
+
+:is(.intro-title, .intro-stars) { color: var(--cloud-white); }
+.intro-name { color: var(--ice-blue); }
+.intro-role { color: var(--powder-blue); }
+.intro-glow-1 { background: rgb(120 150 184 / 42%); }
+.intro-glow-2 { background: rgb(179 201 222 / 18%); }
+.intro-ring { background: none; border-color: var(--slate-blue); }
+
+.navbar { background-color: rgb(245 247 250 / 94%); }
+
+@media (max-width: 750px) {
+    html:has(.portfolio-home) { scroll-padding-top: 70px; }
+}
+
+.navbar :is(.logo, a, button):focus-visible {
+    outline: 2px solid var(--slate-blue);
+    outline-offset: 5px;
+}
+
+.footer-asset-link {
+    display: block;
+    width: fit-content;
+    margin: .3rem auto 0;
+    color: inherit;
+    font-size: .8rem;
+    text-decoration: underline;
+    text-underline-offset: .17em;
+}
+
+.portfolio-home::after {
+    content: "";
+    position: fixed;
+    z-index: 5;
+    inset: -24px;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 12% 21%, #7896b85c 1px, transparent 2px),
+        radial-gradient(circle at 10% 73%, #7896b848 .8px, transparent 1.7px),
+        radial-gradient(circle at 31% 15%, #7896b85c .8px, transparent 1.9px),
+        radial-gradient(circle at 34% 79%, #7896b86b 1px, transparent 2px),
+        radial-gradient(circle at 45% 29%, #7896b848 .8px, transparent 1.7px),
+        radial-gradient(circle at 51% 66%, #7896b86b 1px, transparent 1.9px),
+        radial-gradient(circle at 61% 19%, #7896b850 .8px, transparent 1.7px),
+        radial-gradient(circle at 66% 84%, #7896b860 1.1px, transparent 2.2px),
+        radial-gradient(circle at 80% 61%, #7896b84b .8px, transparent 1.7px),
+        radial-gradient(circle at 87% 23%, #7896b85c 1px, transparent 2px),
+        radial-gradient(circle at 92% 72%, #7896b85c 1px, transparent 2px);
+    opacity: .58;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .portfolio-home::after { animation: ambient-drift 31s ease-in-out infinite alternate; }
+}
+
+@keyframes ambient-drift { to { translate: 13px -19px; } }
+.hero {
+    background: radial-gradient(ellipse at 76% 41%, var(--ice-blue), transparent 60%), var(--cloud-white);
+}
+
+:is(.hero-description, .about-text p, .about-card p, .skill-card p, .timeline-content p,
+    .contact-box > p:not(.small-title)) {
+    color: var(--slate-blue);
+}
+
+/* The four case studies keep the tokens used by their approved artwork and type. */
+.project-worlds .project-card {
+    --cream: #f8f6f1;
+    --cream-dark: #eeece5;
+    --green: #9fafc2;
+    --green-dark: #52677f;
+    --green-soft: #dfe6ed;
+    --rose: #c995a9;
+    --rose-dark: #b77f95;
+    --rose-light: #e8d5dc;
+    --taupe: #71859d;
+    --white: #fcfbf8;
+    --text: #2f3531;
+    --shadow: rgb(47 53 49 / 8%);
+    font-family: var(--font-primary);
+}

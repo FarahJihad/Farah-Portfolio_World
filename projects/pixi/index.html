@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PIXI | Farah</title>
+    <meta name="description" content="Interactive educational experience — a project by Farah.">
+    <link rel="preload" href="../../assets/farah/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../../assets/project-scenes.css">
+    <link rel="stylesheet" href="../../assets/masari/story.css">
+    <link rel="stylesheet" href="../../assets/farah/identity.css">
+    <link rel="stylesheet" href="../../assets/site-menu.css">
+    <link rel="stylesheet" href="../../assets/case-page.css">
+    <link rel="stylesheet" href="../../assets/work-transition.css">
+    <link rel="preload" href="../../assets/pixi.glb" as="fetch" crossorigin="anonymous">
+    <script src="../../assets/project-curtain.js"></script>
+    <script type="importmap">
+        { "imports": { "three": "../../assets/vendor/three.module.js" } }
+    </script>
+</head>
+<body class="case-page">
+    <header class="navbar site-controls case-navbar">
+        <a class="site-wordmark" href="../../#home" aria-label="Farah, home">Farah<span aria-hidden="true">.</span></a>
+        <div class="site-control-actions">
+            <a class="case-return" href="../../?back=work#projects">Back to Work</a>
+            <button class="site-menu-trigger" id="menuBtn" type="button" popovertarget="portfolio-menu" aria-controls="portfolio-menu" aria-expanded="false">
+                <span class="site-menu-text">Menu</span><span class="site-menu-symbol" aria-hidden="true"></span>
+            </button>
+        </div>
+    </header>
+    <nav class="site-menu site-menu-links" id="portfolio-menu" popover="auto" aria-label="Main navigation">
+        <a href="../../#home"><span>Home</span></a>
+        <a href="../../#about"><span>About</span></a>
+        <a href="../../?back=work#projects" aria-current="location"><span>Projects</span></a>
+        <a href="../../#experience"><span>Experience &amp; Involvement</span></a>
+        <a href="../../#skills"><span>Skills</span></a>
+        <a href="../../#contact"><span>Contact</span></a>
+    </nav>
+    <main class="projects case-experience" id="projects">
+        <article class="project-card project-pixi" id="pixi" aria-labelledby="pixi-title">
+            <div class="project-world">
+                <div class="project-image" data-scene="pixi" aria-hidden="true">
+                    <img class="case-poster" src="../../assets/work/pixi.webp" alt="" decoding="async">
+                </div>
+                <div class="masari-story">
+                    <section class="masari-chapter masari-intro" data-chapter="intro" data-beat="0">
+                        <p class="masari-eyebrow">Interactive Educational Experience</p>
+                        <h1 id="pixi-title">PIXI</h1>
+                        <p>Making software engineering a journey of creativity, discovery, and play.</p>
+                        <a class="masari-start" href="#pixi-demo">Jump to live demo</a>
+                    </section>
+                    <section class="masari-chapter masari-editorial" data-chapter="requirements" data-beat=".16">
+                        <p class="masari-eyebrow">From ideas to solutions</p>
+                        <h2>What does PIXI need?</h2>
+                        <p>PIXI is an interactive educational website designed to introduce middle school students to software engineering through storytelling, creative activities, UI/UX design, and interactive challenges.</p>
+                    </section>
+                    <section class="masari-chapter masari-editorial" data-chapter="design" data-beat=".32">
+                        <p class="masari-eyebrow">UI/UX design</p>
+                        <h2>Make it easy to use</h2>
+                        <p>Group related choices, align the pieces, and give each one room to breathe.</p>
+                    </section>
+                    <section class="masari-chapter masari-editorial" data-chapter="development" data-beat=".48">
+                        <p class="masari-eyebrow">Bringing ideas to life</p>
+                        <h2>From design to website</h2>
+                        <p>Code makes a design interactive. AI can help write code while students make decisions and test what they build.</p>
+                    </section>
+                    <section class="masari-chapter masari-editorial" data-chapter="maze" data-beat=".615">
+                        <p class="masari-eyebrow">Interactive challenges</p>
+                        <h2>Three gates to the surprise</h2>
+                        <p>Follow PIXI through the maze as questions about requirements, development, and testing unlock the way.</p>
+                    </section>
+                    <section class="masari-chapter masari-showcase" data-chapter="showcase" data-beat=".87" aria-labelledby="pixi-demo">
+                        <div>
+                            <p class="masari-eyebrow">The final surprise</p>
+                            <h2 id="pixi-demo">A world to explore</h2>
+                            <p>An educational experience where creativity, technology, and interactive learning come together.</p>
+                            <div class="masari-links">
+                                <a href="https://farahjihad.github.io/pixis-world/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </article>
+    </main>
+    <footer class="case-footer">
+        <nav class="case-pagination" aria-label="More selected work">
+            <a href="../atc/"><span>← Previous project</span><strong>ATC</strong></a>
+            <a class="case-return" href="../../?back=work#projects">Selected Work</a>
+            <a href="../masari/"><span>Next project →</span><strong>MASARI</strong></a>
+        </nav>
+        <p class="case-credits"><a href="../../assets/3d-credits.html">Asset credits</a></p>
+    </footer>
+    <script defer src="../../script.js"></script>
+    <script type="module" src="../../assets/case-entry.js"></script>
+</body>
+</html>

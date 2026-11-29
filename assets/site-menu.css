@@ -1,0 +1,121 @@
+:is(.portfolio-home, .case-page) {
+    --menu-gutter: 7.5%;
+    --menu-header: 80px;
+}
+:is(.portfolio-home, .case-page) .site-controls {
+    padding-inline: var(--menu-gutter);
+    height: var(--menu-header);
+    background: transparent;
+    border: 0;
+    backdrop-filter: none;
+    pointer-events: none;
+}
+.site-controls > * { pointer-events: auto; }
+.site-control-actions { display: flex; align-items: center; gap: clamp(.26rem,1vw,.84rem); }
+.site-wordmark {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--deep-navy);
+    font: 680 clamp(1.36rem, 2.4vw, 1.8rem)/1 var(--font-primary);
+    letter-spacing: -.065em;
+    text-decoration: none;
+    text-shadow: 0 0 11px #edf3f8, 0 0 4px #edf3f8b8;
+}
+.site-wordmark span { margin-inline-start: .035em; color: #597da5; }
+.site-menu-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .7rem;
+    min-width: 6.4rem;
+    min-height: 44px;
+    padding: 0 .82rem 0 .96rem;
+    border: 1px solid #6984a175;
+    border-radius: 100vmax;
+    background: #edf3f8f2;
+    color: var(--deep-navy);
+    font: 680 .75rem/1 var(--font-primary);
+    letter-spacing: .10em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 170ms ease, border-color 170ms ease;
+}
+.site-menu-trigger:is(:hover, [aria-expanded="true"]) { background: #dce8f3; border-color: #597da5; }
+.site-menu-symbol { position: relative; width: 14px; height: 14px; }
+.site-menu-symbol::before,
+.site-menu-symbol::after {
+    position: absolute;
+    left: 0;
+    top: 4px;
+    width: 14px;
+    height: 1.5px;
+    border-radius: 2px;
+    background: currentColor;
+    content: "";
+    transition: top 190ms ease, rotate 190ms ease;
+}
+.site-menu-symbol::after { top: 9px; }
+.site-menu-trigger[aria-expanded="true"] .site-menu-symbol::before { top: 6px; rotate: 45deg; }
+.site-menu-trigger[aria-expanded="true"] .site-menu-symbol::after { top: 6px; rotate: -45deg; }
+.site-menu {
+    position: fixed;
+    inset: calc(var(--menu-header) - 2px) var(--menu-gutter) auto auto;
+    width: min(18rem, 100% - var(--menu-gutter) * 2);
+    max-height: calc(100dvh - var(--menu-header) - 1.2rem);
+    margin: 0;
+    padding: .52rem;
+    overflow: auto;
+    border: 1px solid #93afc66b;
+    border-radius: .9rem;
+    background: #f4f8fcfa;
+    color: var(--deep-navy);
+    box-shadow: 0 12px 36px #233e5d28, 0 2px 8px #233e5d12;
+    opacity: 0;
+    translate: 0 -.46rem;
+    scale: .985;
+    transform-origin: right top;
+    transition: opacity 210ms ease, translate 210ms ease, scale 210ms ease,
+        display 210ms allow-discrete, overlay 210ms allow-discrete;
+}
+.site-menu:popover-open { opacity: 1; translate: 0; scale: 1; }
+@starting-style {
+    .site-menu:popover-open { opacity: 0; translate: 0 -.46rem; scale: .985; }
+}
+.site-menu a {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    min-height: 45px;
+    padding: .6rem .73rem;
+    border-radius: .48rem;
+    color: inherit;
+    font: 610 1rem/1.25 var(--font-primary);
+    text-decoration: none;
+    transition: color 150ms ease, background-color 150ms ease;
+}
+.site-menu a::before { content: ""; width: 5px; height: 5px; flex: 0 0 auto; border-radius: 50%; background: #577c9f; opacity: 0; }
+.site-menu a[aria-current] { color: #284e73; background: #e9f1f8; }
+.site-menu a[aria-current]::before { opacity: 1; }
+.site-menu a > span { position: relative; }
+.site-menu a > span::after {
+    content: "";
+    position: absolute;
+    inset: 53% -.1em auto;
+    border-top: 1px solid #52789c;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 250ms cubic-bezier(.22,.72,.27,1);
+}
+.site-menu a[data-completed] { color: #56708b; }
+.site-menu a[data-completed] > span::after { transform: scaleX(1); }
+@starting-style { .site-menu:popover-open a[data-completed] > span::after { transform: scaleX(0); } }
+.site-menu a:hover { background: #e6eff7; }
+.site-menu a:focus-visible,
+.site-controls :is(a, button):focus-visible { outline: 2px solid #45678c; outline-offset: 2px; }
+@media (max-width: 750px) {
+    :is(.portfolio-home, .case-page) { --menu-header: 70px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .site-menu, .site-menu a, .site-menu a > span::after, .site-menu-trigger, .site-menu-symbol::before, .site-menu-symbol::after { transition: none; }
+}

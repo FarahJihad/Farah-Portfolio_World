@@ -1,0 +1,7 @@
+{
+  "name": "farah-character-finishing",
+  "private": true,
+  "devDependencies": {
+    "sharp": "0.35.5"
+  }
+}

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Farah | UI/UX Designer</title>
+
+    <link rel="preload" href="assets/farah/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/farah/identity.css">
+    <link rel="stylesheet" href="assets/farah/hero.css">
+    <link rel="stylesheet" href="assets/education/education.css">
+    <link rel="stylesheet" href="assets/selected-work.css">
+    <link rel="stylesheet" href="assets/work-transition.css">
+    <link rel="stylesheet" href="assets/site-menu.css">
+    <link rel="stylesheet" href="assets/experience/journey.css">
+    <link rel="stylesheet" href="assets/skills/skills.css">
+    <link rel="stylesheet" href="assets/contact/contact.css">
+    <script>
+        if ((!location.hash || location.hash === "#home") && !navigator.connection?.saveData) {
+            const model = document.createElement("link");
+            Object.assign(model, { rel: "preload", href: "assets/farah/farah-runtime.glb",
+                as: "fetch", crossOrigin: "anonymous", fetchPriority: "high" });
+            document.head.append(model);
+        }
+    </script>
+    <script src="assets/project-curtain.js"></script>
+    <script type="importmap">
+        { "imports": { "three": "./assets/vendor/three.module.js" } }
+    </script>
+</head>
+
+<body class="portfolio-home">
+
+    <!-- =========================
+         NAVIGATION
+    ========================== -->
+
+    <header class="navbar site-controls">
+        <a class="site-wordmark" href="#home" aria-label="Farah, home">Farah<span aria-hidden="true">.</span></a>
+        <div class="site-control-actions">
+            <button class="site-menu-trigger" id="menuBtn" type="button" popovertarget="portfolio-menu" aria-controls="portfolio-menu" aria-expanded="false">
+                <span class="site-menu-text">Menu</span><span class="site-menu-symbol" aria-hidden="true"></span>
+            </button>
+        </div>
+    </header>
+    <nav class="site-menu site-menu-links" id="portfolio-menu" popover="auto" aria-label="Main navigation">
+        <a href="#home"><span>Home</span></a>
+        <a href="#about"><span>About</span></a>
+        <a href="#projects"><span>Projects</span></a>
+        <a href="#experience"><span>Experience &amp; Involvement</span></a>
+        <a href="#skills"><span>Skills</span></a>
+        <a href="#contact"><span>Contact</span></a>
+        <span id="menu-completed" hidden>Section completed</span>
+    </nav>
+
+
+    <!-- =========================
+         HERO
+    ========================== -->
+
+    <main>
+
+        <div class="world-opening" id="home">
+        <section class="world-hero" aria-labelledby="world-hero-title">
+            <script>
+                if (!matchMedia("(prefers-reduced-motion: reduce)").matches &&
+                    (!location.hash || location.hash === "#home")) {
+                    const opening = document.currentScript.parentElement;
+                    opening.dataset.intro = "pending";
+                    setTimeout(() => {
+                        if (opening.dataset.intro === "pending") opening.dataset.intro = "revealed";
+                    }, 2000);
+                }
+            </script>
+            <div class="world-hero-ambient" aria-hidden="true">
+                <span class="hero-cloud hero-cloud-distant"></span>
+                <span class="hero-cloud hero-cloud-high"></span>
+                <span class="hero-cloud hero-cloud-near"></span>
+            </div>
+            <div class="world-hero-copy">
+                <p class="world-hero-kicker">WELCOME TO MY LITTLE WORLD</p>
+                <h1 id="world-hero-title">Hi<span class="world-hero-comma">,</span> I’m Farah</h1>
+                <p class="world-hero-roles">
+                    <span class="world-hero-sr">Software Engineering Student, Web Developer, and UI/UX Designer</span>
+                    <span class="world-hero-role" aria-hidden="true"><span data-hero-typing>Software Engineering Student</span><span class="world-hero-caret"></span></span>
+                </p>
+                <p class="world-hero-description">Turning ideas into experiences, one line of code and one cup of coffee at a time.</p>
+            </div>
+            <div class="world-hero-stage" aria-hidden="true">
+                <div class="world-art-area"></div>
+                <canvas class="world-hero-canvas"></canvas>
+            </div>
+        </section>
+
+
+        <!-- =========================
+             ABOUT
+        ========================== -->
+
+        <section class="education-world" id="about" aria-labelledby="education-title">
+            <div class="education-frame">
+                <div class="education-stage" aria-hidden="true">
+                    <div class="world-art-area"></div>
+                    <canvas></canvas>
+                </div>
+                <div class="education-copy">
+                    <div class="education-chapter education-campus">
+                        <p class="education-kicker">MY EDUCATION</p>
+                        <h2 id="education-title">Where my journey began</h2>
+                        <p class="education-program">Software Engineering</p>
+                        <p class="education-college">College of Computer Science and Engineering</p>
+                        <p class="education-university">University of Jeddah</p>
+                    </div>
+                    <div class="education-chapter education-years">
+                        <h3>Third Year</h3>
+                        <p>The journey continues</p>
+                        <ol class="education-year-list">
+                            <li>Year 1 — Completed</li>
+                            <li>Year 2 — Completed</li>
+                            <li aria-current="step">Year 3 — In Progress</li>
+                            <li>Year 4 — Upcoming</li>
+                            <li>Year 5 — Upcoming</li>
+                        </ol>
+                    </div>
+                    <div class="education-chapter education-gpa">
+                        <h3 class="education-kicker">CURRENT GPA</h3>
+                        <p class="education-score">4.98 <span>/ 5.00</span></p>
+                        <p>Always learning, always growing</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        </div>
+
+
+        <!-- =========================
+             SKILLS
+        ========================== -->
+
+
+<!-- =====================================================
+     PROJECTS
+===================================================== -->
+
+
+        <!-- =========================
+             EXPERIENCE
+        ========================== -->
+
+
+
+        <!-- =========================
+             CONTACT
+        ========================== -->
+
+<section class="selected-work" id="projects" aria-labelledby="work-heading" data-project="masari">
+    <div class="work-frame">
+        <div class="work-stage" aria-hidden="true">
+            <canvas class="work-canvas"></canvas>
+            <p class="work-thought"></p>
+        </div>
+        <div class="work-details">
+            <h2 class="work-kicker" id="work-heading">Selected Work</h2>
+            <div class="work-text" aria-live="polite" aria-atomic="true">
+                <h3><span class="work-chapter">01</span><span class="work-name">MASARI</span></h3>
+                <p class="work-subtitle">University Transportation System</p>
+                <p class="work-description">Making campus transportation simpler and more organized.</p>
+            </div>
+            <a class="work-view" href="projects/masari/">View project <span aria-hidden="true">↗</span></a>
+        </div>
+        <a class="work-still" href="projects/masari/" aria-label="Open the MASARI case study">
+            <img src="assets/work/masari.webp" width="1152" height="724" loading="lazy" alt="The MASARI bus, campus and students at a shuttle stop">
+        </a>
+        <a class="work-screen" href="projects/masari/" aria-label="Open the MASARI case study" tabindex="-1"></a>
+        <div class="work-controls" role="group" aria-label="Choose a project">
+            <button class="work-previous" type="button" aria-label="Previous project" aria-disabled="true">‹</button>
+            <span class="work-count" aria-hidden="true">01 / 04</span>
+            <button class="work-next" type="button" aria-label="Next project">›</button>
+        </div>
+    </div>
+</section>
+
+<section class="experience-journey" id="experience" aria-labelledby="experience-heading">
+    <div class="experience-frame">
+        <div class="experience-heading">
+            <p class="experience-kicker">Experience &amp; Involvement</p>
+            <h2 id="experience-heading">My Experience Archive</h2>
+            <p>The projects, teams, and communities I’ve been part of.</p>
+        </div>
+        <div class="experience-map">
+            <div class="archive-folder" aria-hidden="true"><div class="archive-back"></div><div class="archive-pocket"><span>Experience archive</span><small>2024–2026</small></div></div>
+            <ol class="experience-stops" aria-label="Experience files">
+                <li data-station="design">
+                    <button type="button" aria-controls="experience-details" aria-expanded="false">
+                        <img class="archive-logo" src="assets/experience/atc-logo.jpg" alt="" width="72" height="56" loading="lazy">
+                        <span class="experience-stop-name">ATC Company</span>
+                    </button>
+                    <template>
+                        <p class="experience-category">Design experience · June–July 2025</p>
+                        <h3>ATC Company</h3>
+                        <p class="experience-role">UI/UX Design</p>
+                    </template>
+                </li>
+                <li data-station="award">
+                    <button type="button" aria-controls="experience-details" aria-expanded="false">
+                        <img class="archive-logo" src="assets/experience/empowerme-event.jpg" alt="" width="72" height="56" loading="lazy">
+                        <span class="experience-stop-name">EmpowerMe Hackathon</span>
+                    </button>
+                    <template>
+                        <p class="experience-category">Achievement · 2025</p>
+                        <h3>EmpowerMe Hackathon</h3>
+                        <p class="experience-role">First place · Nuqta</p>
+                    </template>
+                </li>
+                <li data-station="gdg">
+                    <button type="button" aria-controls="experience-details" aria-expanded="false">
+                        <img class="archive-logo" src="assets/experience/gdg-logo.jpg" alt="" width="72" height="56" loading="lazy">
+                        <span class="experience-stop-name">GDG on Campus</span>
+                    </button>
+                    <template>
+                        <p class="experience-category">University involvement · 2026</p>
+                        <h3>Google Developer Groups on Campus</h3>
+                        <ul class="experience-role">
+                            <li>Content Writing Committee Member</li>
+                            <li>Robotics &amp; IoT Committee Member</li>
+                        </ul>
+                    </template>
+                </li>
+                <li data-station="code">
+                    <button type="button" aria-controls="experience-details" aria-expanded="false">
+                        <img class="archive-logo" src="assets/experience/tuwaiq-logo.jpg" alt="" width="72" height="56" loading="lazy">
+                        <span class="experience-stop-name">Tuwaiq Club</span>
+                    </button>
+                    <template>
+                        <p class="experience-category">University involvement · 2026</p>
+                        <h3>Tuwaiq Club</h3>
+                        <p class="experience-role">Programming Committee Member</p>
+                    </template>
+                </li>
+                <li data-station="community">
+                    <button type="button" aria-controls="experience-details" aria-expanded="false">
+                        <img class="archive-logo" src="assets/experience/bashoush-logo.jpg" alt="" width="72" height="56" loading="lazy">
+                        <span class="experience-stop-name">Bashoush Volunteer Team</span>
+                    </button>
+                    <template>
+                        <p class="experience-category">2024</p>
+                        <h3>Bashoush Volunteer Team</h3>
+                        <p class="experience-role">Volunteer</p>
+                    </template>
+                </li>
+            </ol>
+        </div>
+        <aside class="experience-details" id="experience-details" aria-label="Experience details" hidden>
+            <button type="button" class="experience-dismiss" aria-label="Close experience details">×</button>
+            <div class="experience-detail-copy" aria-live="polite"></div>
+        </aside>
+    </div>
+</section>
+
+<section class="skills-story" id="skills" aria-labelledby="skills-heading">
+    <div class="skills-frame">
+        <div class="skills-portrait" aria-hidden="true"><canvas></canvas></div>
+        <div class="skills-copy">
+            <p class="skills-kicker">Skills</p>
+            <h2 id="skills-heading">From design <span>to development</span></h2>
+            <ul class="skills-list">
+                <li><strong>UI/UX Design</strong><span>Figma · Wireframing · Prototyping</span></li>
+                <li><strong>Web &amp; App Development</strong><span>HTML · CSS · JavaScript · Flutter · Dart</span></li>
+                <li><strong>AI-assisted Development</strong><span>Creative exploration · Rapid prototyping</span></li>
+                <li><strong>Hardware &amp; IoT</strong><span>Robotics · Internet of Things</span></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="contact-story" id="contact" aria-labelledby="contact-heading">
+    <div class="contact-frame">
+        <div class="contact-atmosphere" aria-hidden="true"></div>
+        <div class="contact-figure" aria-hidden="true"><canvas></canvas></div>
+        <div class="contact-copy">
+            <div class="contact-intro">
+                <h2 id="contact-heading">Let's build something together</h2>
+            </div>
+            <div class="contact-actions">
+                <a class="contact-cta" href="mailto:farah2000jihad1@gmail.com">
+                    Get in touch <span aria-hidden="true">↗</span>
+                </a>
+                <ul class="contact-links" aria-label="Other ways to connect">
+                    <li><a href="https://www.linkedin.com/in/farah-shakh-alnajareen-490427374" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></li>
+                    <li><a href="https://github.com/FarahJihad" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></li>
+                    <li><a href="mailto:farah2000jihad1@gmail.com">Email</a></li>
+                    <li><a href="tel:+966590873032">Phone</a></li>
+                </ul>
+            </div>
+        </div>
+        <footer class="contact-colophon">
+            <p>Made with creativity, curiosity &amp; a little too much coffee.</p>
+            <div><a href="assets/3d-credits.html">Asset credits</a><small>© 2026 Farah</small></div>
+        </footer>
+    </div>
+</section>
+    </main>
+
+    <!-- JavaScript -->
+
+    <script defer src="script.js"></script>
+    <script type="module" src="assets/farah/hero.js"></script>
+    <script type="module" src="assets/education/education.js"></script>
+    <script type="module" src="assets/work-gallery.js"></script>
+    <script type="module" src="assets/experience/journey.js"></script>
+    <script type="module" src="assets/skills/skills.js"></script>
+    <script type="module" src="assets/contact/contact.js"></script>
+
+</body>
+</html>

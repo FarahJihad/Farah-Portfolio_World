@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ATC | Farah</title>
+    <meta name="description" content="Wristband customization app — a project by Farah.">
+    <link rel="preload" href="../../assets/farah/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../../assets/project-scenes.css">
+    <link rel="stylesheet" href="../../assets/masari/story.css">
+    <link rel="stylesheet" href="../../assets/farah/identity.css">
+    <link rel="stylesheet" href="../../assets/site-menu.css">
+    <link rel="stylesheet" href="../../assets/case-page.css">
+    <link rel="stylesheet" href="../../assets/work-transition.css">
+    <script src="../../assets/project-curtain.js"></script>
+    <script type="importmap">
+        { "imports": { "three": "../../assets/vendor/three.module.js" } }
+    </script>
+</head>
+<body class="case-page">
+    <header class="navbar site-controls case-navbar">
+        <a class="site-wordmark" href="../../#home" aria-label="Farah, home">Farah<span aria-hidden="true">.</span></a>
+        <div class="site-control-actions">
+            <a class="case-return" href="../../?back=work#projects">Back to Work</a>
+            <button class="site-menu-trigger" id="menuBtn" type="button" popovertarget="portfolio-menu" aria-controls="portfolio-menu" aria-expanded="false">
+                <span class="site-menu-text">Menu</span><span class="site-menu-symbol" aria-hidden="true"></span>
+            </button>
+        </div>
+    </header>
+    <nav class="site-menu site-menu-links" id="portfolio-menu" popover="auto" aria-label="Main navigation">
+        <a href="../../#home"><span>Home</span></a>
+        <a href="../../#about"><span>About</span></a>
+        <a href="../../?back=work#projects" aria-current="location"><span>Projects</span></a>
+        <a href="../../#experience"><span>Experience &amp; Involvement</span></a>
+        <a href="../../#skills"><span>Skills</span></a>
+        <a href="../../#contact"><span>Contact</span></a>
+    </nav>
+    <main class="projects case-experience" id="projects">
+        <article class="project-card project-atc" id="atc" aria-labelledby="atc-title">
+            <div class="project-world">
+                <div class="project-image" data-scene="atc" aria-hidden="true">
+                    <img class="case-poster" src="../../assets/work/atc.webp" alt="" decoding="async">
+                </div>
+                <div class="masari-story">
+                    <section class="masari-chapter masari-intro" data-chapter="intro" data-beat="0">
+                        <p class="masari-eyebrow">Wristband Customization App</p>
+                        <h1 id="atc-title">ATC</h1>
+                        <p>From imagination to personalization.</p>
+                        <a class="masari-start" href="#atc-design">Jump to the design</a>
+                    </section>
+                    <section class="masari-chapter masari-editorial" data-chapter="overview" data-beat=".17">
+                        <p class="masari-eyebrow">Project overview</p>
+                        <h2>Made for the occasion</h2>
+                        <p>ATC is a customization app designed for wristband printing, allowing customers to personalize wristbands for events, celebrations, and Hajj before placing an order.</p>
+                    </section>
+                    <section class="masari-chapter masari-trip" data-chapter="customize" data-beat=".35">
+                        <p class="masari-eyebrow">Key features</p>
+                        <ol>
+                            <li data-feature-start=".35"><strong>Choose your style</strong><span>Start with a wristband design that suits your occasion.</span></li>
+                            <li data-feature-start=".44"><strong>Customize colors</strong><span>Pick a color for the band and see it change.</span></li>
+                            <li data-feature-start=".545"><strong>Add your own text</strong><span>Make it personal with a name or a message.</span></li>
+                            <li data-feature-start=".652"><strong>Preview the final design</strong><span>Check how the color and print look together.</span></li>
+                            <li data-feature-start=".715"><strong>Place your order</strong><span>Submit the finished design when it’s ready.</span></li>
+                        </ol>
+                    </section>
+                    <section class="masari-chapter masari-editorial" data-chapter="order" data-beat=".77">
+                        <p class="masari-eyebrow">From design to order</p>
+                        <h2>Ready for print</h2>
+                        <p>Design your wristband, personalize it, preview it, and submit your order in one smooth digital experience.</p>
+                    </section>
+                    <section class="masari-chapter masari-showcase" data-chapter="showcase" data-beat=".87" aria-labelledby="atc-design">
+                        <div>
+                            <p class="masari-eyebrow">The design</p>
+                            <h2 id="atc-design">Make it yours</h2>
+                            <p>A personalized wristband experience that simplifies the journey from customization to ordering.</p>
+                            <div class="masari-links">
+                                <a href="https://www.figma.com/design/edkNk8tACFeBkW3quSKa4b/ATC?m=auto&amp;t=HUX1Btrmaj3oPOmn-1" target="_blank" rel="noopener noreferrer">View design in Figma</a>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </article>
+    </main>
+    <footer class="case-footer">
+        <nav class="case-pagination" aria-label="More selected work">
+            <a href="../fixer/"><span>← Previous project</span><strong>Fixer.Co</strong></a>
+            <a class="case-return" href="../../?back=work#projects">Selected Work</a>
+            <a href="../pixi/"><span>Next project →</span><strong>PIXI</strong></a>
+        </nav>
+        <p class="case-credits"><a href="../../assets/3d-credits.html">Asset credits</a></p>
+    </footer>
+    <script defer src="../../script.js"></script>
+    <script type="module" src="../../assets/case-entry.js"></script>
+</body>
+</html>
