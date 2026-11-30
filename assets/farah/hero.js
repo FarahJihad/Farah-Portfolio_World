@@ -14,6 +14,7 @@ const hero = document.querySelector(".world-hero");
 const stage = hero.querySelector(".world-hero-stage");
 const viewfinder = stage.querySelector(".world-art-area");
 const canvas = stage.querySelector("canvas");
+const progressBar = hero.querySelector("progress");
 const heroCopy = hero.querySelector(".world-hero-copy");
 const typing = hero.querySelector("[data-hero-typing]");
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -222,6 +223,24 @@ const deskAsset = ["Walnut writing desk", "walnut-writing-desk.glb", 1.4];
 const cupRest = new Vector3(workspace.cup.x, workspace.desktopY, workspace.cup.z);
 const bookFocus = new Vector3(.43, .77, .30);
 
+function observeAssets(loader) {
+    const files = new Map();
+    function update(url, fraction) {
+        files.set(url, fraction);
+        progressBar.value = Math.min(.96, [...files.values()].reduce((sum, value) => sum + value, 0) / 9);
+    }
+    return {
+        loadAsync(url) {
+            return loader.loadAsync(url, event => {
+                if (event.lengthComputable && event.total) update(url, Math.min(.92, event.loaded / event.total));
+            }).then(model => {
+                update(url, 1);
+                return model;
+            });
+        }
+    };
+}
+
 function useShadows(object) {
     object.traverse(node => {
         if (!node.isMesh) return;
@@ -321,7 +340,8 @@ async function arrangeWorld(loader, room, folio) {
 }
 
 function createViewer() {
-    const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
+    const compact = matchMedia("(max-width: 650px)").matches;
+    const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: compact ? "low-power" : "high-performance" });
     renderer.setClearColor(0, 0);
     renderer.toneMapping = ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.02;
@@ -360,10 +380,10 @@ function createViewer() {
     let shadowFrame = -Infinity;
     let workspaceVisible;
 
-    function paint(showWorkspace) {
+    function paint(showWorkspace, moving) {
         room.visible = ground.visible = showWorkspace;
         const now = performance.now();
-        if (workspaceVisible !== showWorkspace || now - shadowFrame >= 61) {
+        if (workspaceVisible !== showWorkspace || now - shadowFrame >= (moving ? 76 : 140)) {
             renderer.shadowMap.needsUpdate = true;
             shadowFrame = now;
             workspaceVisible = showWorkspace;
@@ -373,11 +393,12 @@ function createViewer() {
 
     return {
         loader: makeFarahLoader(renderer), room, folio,
+        compile() { return renderer.compileAsync(world, camera); },
         resize() {
             const size = frameStage(camera, stage, viewfinder);
             if (!size) return;
             const { width, height } = size;
-            const ratio = Math.min(devicePixelRatio, width < 600 ? 1.16 : 1.38, Math.sqrt(1050000 / (width * height)));
+            const ratio = Math.min(devicePixelRatio, width < 600 ? 1.08 : 1.38, Math.sqrt(1050000 / (width * height)));
             const sizeKey = `${width}:${height}:${ratio}`;
             if (sizeKey === dimensions) return;
             dimensions = sizeKey;
@@ -405,8 +426,8 @@ function createViewer() {
             camera.lookAt(focus);
             const isolateBook = MathUtils.smootherstep(handoff, .23, .59);
             if (isolateBook > 0 && isolateBook < 1) {
-                dissolve.render(() => paint(true), () => paint(false), isolateBook);
-            } else paint(isolateBook === 0);
+                dissolve.render(() => paint(true, true), () => paint(false, true), isolateBook);
+            } else paint(isolateBook === 0, greeting > 0 || handoff > 0);
         },
         dispose() { dissolve.dispose(); renderer.dispose(); }
     };
@@ -419,7 +440,8 @@ let ready = false;
 let visible = true;
 let activeIntro = false;
 let animationTime = 0;
-let typingTime = 0;
+let unpaintedTime = 0;
+let typingTime = titles[0].length * typeSpeed;
 let lastFrame = 0;
 let lastPaint = -Infinity;
 let paintedHandoff = -1;
@@ -451,16 +473,16 @@ function revealCopy() {
 }
 
 function requestFrame() {
-    if (!frame) frame = requestAnimationFrame(draw);
+    if (!frame && visible && !document.hidden) frame = requestAnimationFrame(draw);
 }
 
 function draw(now) {
     frame = 0;
-    const sceneVisible = visible && handoff < .99;
+    const sceneVisible = visible && handoff < .96;
     const running = sceneVisible && !document.hidden && !motion.matches;
     const elapsed = running && lastFrame ? Math.min((now - lastFrame) / 1000, .09) : 0;
     lastFrame = now;
-    if (running && hero.dataset.intro === "revealed") {
+    if (running && ready && hero.dataset.intro === "revealed") {
         typingTime += elapsed;
         updateTyping(typingTime);
         if (hero.dataset.type !== "on") hero.dataset.type = "on";
@@ -468,26 +490,28 @@ function draw(now) {
     if (ready && sceneVisible) {
         if (activeIntro && running) {
             animationTime += elapsed;
-            if (animationTime >= 5.85 && hero.dataset.intro !== "revealed") revealCopy();
             if (animationTime >= workspace.introDuration) {
                 assets.restCup();
                 assets.character.play("HeroDeskWork");
                 assets.character.seek(workspace.introDuration % workspace.workDuration);
+                unpaintedTime = 0;
                 activeIntro = false;
             }
         }
-        if (running) assets.character.update(elapsed);
+        unpaintedTime += elapsed;
         cameraTravel = MathUtils.damp(cameraTravel, targetTravel, 6, elapsed);
         const greeting = MathUtils.smoothstep(animationTime, 4.88, 6.25) * (1 - MathUtils.smoothstep(animationTime, 7.24, 9.32));
         const cameraMoving = Math.abs(cameraTravel - targetTravel) > .006;
         if (!running || (now - lastPaint >= (activeIntro || cameraMoving ? 25 : 32)) || paintedHandoff !== handoff) {
+            if (running) assets.character.update(unpaintedTime);
+            unpaintedTime = 0;
             const folio = assets.turnFolio(handoff);
             viewer.render(motion.matches ? 0 : cameraTravel, motion.matches ? 0 : greeting, handoff, folio);
             paintedHandoff = handoff;
             lastPaint = now;
         }
     }
-    if (running) requestFrame();
+    if (running && ready) requestFrame();
     else lastFrame = 0;
 }
 
@@ -509,16 +533,19 @@ function applyMotionPreference() {
         }
     } else assets?.character.setPaused(false);
     lastFrame = 0;
+    unpaintedTime = 0;
     requestFrame();
 }
 
 async function startHero() {
     const openAtHero = window.scrollY < 32 && (!location.hash || location.hash === "#home");
-    const revealIfDelayed = setTimeout(revealCopy, 1700);
+    progressBar.hidden = !openAtHero;
+    hero.dataset.scene = "loading";
+    revealCopy();
     try {
         viewer = createViewer();
-        if (!openAtHero || motion.matches) revealCopy();
-        assets = await arrangeWorld(viewer.loader, viewer.room, viewer.folio);
+        const loader = observeAssets(viewer.loader);
+        assets = await arrangeWorld(loader, viewer.room, viewer.folio);
         const hasIntro = assets.character.animations.some(clip => clip.name === "HeroIntro");
         activeIntro = openAtHero && visible && !motion.matches && hasIntro;
         if (activeIntro) {
@@ -529,9 +556,13 @@ async function startHero() {
             assets.character.play("HeroDeskWork", true);
             revealCopy();
         }
-        ready = true;
-        hero.dataset.scene = "ready";
         viewer.resize();
+        await viewer.compile();
+        if (visible && !document.hidden) viewer.render(0, 0, 0, assets.turnFolio(0));
+        ready = true;
+        progressBar.value = 1;
+        hero.dataset.scene = "ready";
+        performance.mark("hero-scene-ready");
         applyMotionPreference();
     } catch (error) {
         viewer?.dispose();
@@ -540,7 +571,7 @@ async function startHero() {
         console.warn("The Farah Hero scene could not load.", error);
         requestFrame();
     } finally {
-        clearTimeout(revealIfDelayed);
+        progressBar.hidden = true;
     }
 }
 
@@ -548,7 +579,7 @@ function followScroll() {
     targetTravel = MathUtils.smoothstep((window.scrollY - heroTop) / heroHeight, .12, .78);
     applyHandoff();
     if (visible && window.scrollY - heroTop < heroHeight * .90) loading ??= startHero();
-    if (handoff < .99 && visible) requestFrame();
+    if (handoff < .96 && visible && ready) requestFrame();
 }
 
 const layout = new ResizeObserver(() => {
@@ -570,8 +601,12 @@ new IntersectionObserver(([entry]) => {
     hero.toggleAttribute("data-ambient", visible && handoff < 1);
     if (!visible) revealCopy();
     lastFrame = 0;
+    unpaintedTime = 0;
     if (visible) {
         followScroll();
+    } else {
+        cancelAnimationFrame(frame);
+        frame = 0;
     }
 }).observe(hero);
 document.addEventListener("visibilitychange", () => { lastFrame = 0; requestFrame(); });

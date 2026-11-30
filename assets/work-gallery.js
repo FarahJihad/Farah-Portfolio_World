@@ -60,8 +60,6 @@ let exitLength = 0;
 let arrowScroll;
 let restoring = false;
 let restorePlaced = false;
-let warmTimer;
-let warmingId;
 
 function asset(id) {
     return new URL("./work/" + id + ".webp", import.meta.url).href;
@@ -120,13 +118,16 @@ function select(index, animated = motion.matches) {
 
 async function mount() {
     try {
-        for (const project of caseStudies) image(project.id).catch(() => {});
         const [{ makeLaptopScene }, cover] = await Promise.all([import("./work-preview.js"), image(caseStudies[requested].id)]);
         scene = await makeLaptopScene(stage, cover);
         const picked = active;
         scene.setImage(await image(caseStudies[picked].id), performance.now(), true);
         gallery.setAttribute("data-ready", "");
         resize();
+        if (!navigator.connection?.saveData) {
+            const upcoming = caseStudies[picked + 1];
+            if (upcoming) image(upcoming.id).catch(() => {});
+        }
     } catch (error) {
         fail(error);
     }
@@ -173,14 +174,6 @@ function invalidate() {
     schedule();
 }
 
-function warmAfterPause(id) {
-    if (warmingId === id) return;
-    warmingId = id;
-    clearTimeout(warmTimer);
-    warmProject();
-    if (id) warmTimer = setTimeout(() => warmProject(id), 300);
-}
-
 function finishReturn() {
     if (!restoring || !restorePlaced) return;
     restoring = false;
@@ -195,7 +188,6 @@ function draw(now) {
     const box = gallery.getBoundingClientRect();
     const stageBox = frame.getBoundingClientRect();
     if (stageBox.bottom <= 0 || stageBox.top >= innerHeight) {
-        warmAfterPause();
         previousPaint = -Infinity;
         return;
     }
@@ -220,8 +212,10 @@ function draw(now) {
     dirty = false;
     if (breathing) clock += elapsed;
     const reveal = ease(progress, .66, .94) * entry * (1 - ease(bridge, 0, .12));
-    const pose = scene.render({ progress, entry, zoom: 0, elapsed, mood: clock, now, motion: breathing, bridge });
     const handedOff = exitLength && box.bottom - innerHeight <= 3;
+    const pose = !handedOff && entry > .001 && scene.render({
+        progress, entry, zoom: 0, elapsed, mood: clock, now, motion: breathing, bridge
+    });
     gallery.style.setProperty("--work-exit", handedOff ? "0" : "1");
     gallery.style.setProperty("--work-focus", ease(bridge, .82, .97).toFixed(3));
     gallery.style.setProperty("--work-enter", entry.toFixed(3));
@@ -232,7 +226,6 @@ function draw(now) {
     details.inert = controls.inert = !linksVisible;
     screenLink.toggleAttribute("data-active", linksVisible);
     screenLink.tabIndex = linksVisible ? 0 : -1;
-    warmAfterPause(linksVisible ? caseStudies[active].id : undefined);
     if (pose) {
         const left = Math.min(...pose.points.map(point => point.x));
         const top = Math.min(...pose.points.map(point => point.y));
@@ -362,7 +355,7 @@ new IntersectionObserver(([entry]) => {
         cancelAnimationFrame(raf);
         raf = 0;
         previousPaint = -Infinity;
-        warmAfterPause();
+        warmProject();
     }
 }, { rootMargin: "300px 0px" }).observe(gallery);
 new ResizeObserver(resize).observe(frame);

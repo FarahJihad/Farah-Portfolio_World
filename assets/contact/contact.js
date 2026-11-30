@@ -168,4 +168,4 @@ document.addEventListener("visibilitychange", () => {
 });
 canvas.addEventListener("webglcontextlost", fallback);
 preference();
-if (location.hash === "#contact" && performance.getEntriesByType("navigation")[0]?.type === "navigate") navigate();
+if (location.hash === "#contact" && performance.getEntriesByType("navigation")[0]?.type !== "back_forward") navigate();

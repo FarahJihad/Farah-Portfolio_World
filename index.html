@@ -7,6 +7,24 @@
     <title>Farah | UI/UX Designer</title>
 
     <link rel="preload" href="assets/farah/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <script type="importmap">
+        { "imports": { "three": "./assets/vendor/three.module.js" } }
+    </script>
+    <script>
+        if ((!location.hash || location.hash === "#home") && new URLSearchParams(location.search).get("back") !== "work") {
+            for (const href of ["assets/farah/hero.js", "assets/vendor/three.module.js", "assets/vendor/loaders/GLTFLoader.js"]) {
+                const module = document.createElement("link");
+                Object.assign(module, { rel: "modulepreload", href });
+                document.head.append(module);
+            }
+            if (!navigator.connection?.saveData) {
+                const model = document.createElement("link");
+                Object.assign(model, { rel: "preload", href: "assets/farah/farah-runtime.glb",
+                    as: "fetch", crossOrigin: "anonymous", fetchPriority: "high" });
+                document.head.append(model);
+            }
+        }
+    </script>
 
     <!-- CSS -->
     <link rel="stylesheet" href="style.css">
@@ -19,18 +37,7 @@
     <link rel="stylesheet" href="assets/experience/journey.css">
     <link rel="stylesheet" href="assets/skills/skills.css">
     <link rel="stylesheet" href="assets/contact/contact.css">
-    <script>
-        if ((!location.hash || location.hash === "#home") && !navigator.connection?.saveData) {
-            const model = document.createElement("link");
-            Object.assign(model, { rel: "preload", href: "assets/farah/farah-runtime.glb",
-                as: "fetch", crossOrigin: "anonymous", fetchPriority: "high" });
-            document.head.append(model);
-        }
-    </script>
-    <script src="assets/project-curtain.js"></script>
-    <script type="importmap">
-        { "imports": { "three": "./assets/vendor/three.module.js" } }
-    </script>
+    <script src="assets/project-curtain.js" defer></script>
 </head>
 
 <body class="portfolio-home">
@@ -66,16 +73,6 @@
 
         <div class="world-opening" id="home">
         <section class="world-hero" aria-labelledby="world-hero-title">
-            <script>
-                if (!matchMedia("(prefers-reduced-motion: reduce)").matches &&
-                    (!location.hash || location.hash === "#home")) {
-                    const opening = document.currentScript.parentElement;
-                    opening.dataset.intro = "pending";
-                    setTimeout(() => {
-                        if (opening.dataset.intro === "pending") opening.dataset.intro = "revealed";
-                    }, 2000);
-                }
-            </script>
             <div class="world-hero-ambient" aria-hidden="true">
                 <span class="hero-cloud hero-cloud-distant"></span>
                 <span class="hero-cloud hero-cloud-high"></span>
@@ -94,6 +91,7 @@
                 <div class="world-art-area"></div>
                 <canvas class="world-hero-canvas"></canvas>
             </div>
+            <progress class="world-hero-progress" aria-label="Loading Farah’s workspace" max="1" value="0" hidden></progress>
         </section>
 
 
@@ -308,12 +306,7 @@
     <!-- JavaScript -->
 
     <script defer src="script.js"></script>
-    <script type="module" src="assets/farah/hero.js"></script>
-    <script type="module" src="assets/education/education.js"></script>
-    <script type="module" src="assets/work-gallery.js"></script>
-    <script type="module" src="assets/experience/journey.js"></script>
-    <script type="module" src="assets/skills/skills.js"></script>
-    <script type="module" src="assets/contact/contact.js"></script>
+    <script type="module" src="assets/home-scenes.js"></script>
 
 </body>
 </html>

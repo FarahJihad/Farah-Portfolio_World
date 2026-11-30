@@ -204,6 +204,7 @@ let length = 1;
 let nav = 0;
 let lastShadow = -Infinity;
 let lastDrawn = "";
+let lastRendered;
 let actorReady = false;
 let perchTime = 0;
 let lastPerchFrame = 0;
@@ -274,7 +275,8 @@ function activate() {
 function render(now) {
     pending = 0;
     if (motion.matches || document.hidden || failed || !inside) return;
-    if (!loading && scrollY >= start + nav - innerHeight * .92 && scrollY <= start + length + workExitDistance()) {
+    if (!loading && (scrollY > 16 || location.hash === "#about") &&
+        scrollY >= start + nav - innerHeight * .92 && scrollY <= start + length + workExitDistance()) {
         loading = load();
     }
     if (!view) return;
@@ -288,6 +290,7 @@ function render(now) {
     const workProgress = progress > .82 ? sampleWorkHandoff() : 0;
     const visual = layoutMotion(progress, ready, bridge, workProgress, distancePastEnd);
     if (!ready || visual < .002) {
+        lastRendered = undefined;
         lastPerchFrame = 0;
         if (workProgress >= .92) perchTime = 0;
         return;
@@ -295,6 +298,9 @@ function render(now) {
 
     if (progress < .797) perchTime = 0;
     const animatePerch = progress >= .827 && loadedChapters.has("books") && perchTime < 5.53;
+    const frameKey = `${progress}/${bridge.progress}/${workProgress}/${loadedChapters.size}`;
+    if (!animatePerch && frameKey === lastRendered) return;
+    lastRendered = frameKey;
     if (animatePerch) {
         invalidate();
         if (lastPerchScroll === scrollY && now - lastPerchFrame < 31) return;
@@ -326,6 +332,7 @@ function invalidate() {
 }
 
 function measure() {
+    lastRendered = undefined;
     nav = parseFloat(getComputedStyle(frame).top) || 0;
     const bounds = section.getBoundingClientRect();
     start = scrollY + bounds.top - nav;
@@ -399,6 +406,3 @@ document.fonts?.load('600 40px "DM Sans"').then(() => {
 }, () => {});
 canvas.addEventListener("webglcontextlost", fallBack);
 preference();
-if (location.hash === "#projects") {
-    document.getElementById("projects").scrollIntoView({ behavior: "instant" });
-}

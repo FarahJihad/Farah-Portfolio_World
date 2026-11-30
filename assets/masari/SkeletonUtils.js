@@ -368,24 +368,24 @@ function clone( source ) {
 
 	} );
 
+	const skeletons = new Map();
 	clone.traverse( function ( node ) {
 
 		if ( ! node.isSkinnedMesh ) return;
 
 		const clonedMesh = node;
 		const sourceMesh = sourceLookup.get( node );
-		const sourceBones = sourceMesh.skeleton.bones;
+		const sourceSkeleton = sourceMesh.skeleton;
+		let skeleton = skeletons.get( sourceSkeleton );
+		if ( ! skeleton ) {
 
-		clonedMesh.skeleton = sourceMesh.skeleton.clone();
-		clonedMesh.bindMatrix.copy( sourceMesh.bindMatrix );
+			skeleton = sourceSkeleton.clone();
+			skeleton.bones = sourceSkeleton.bones.map( bone => cloneLookup.get( bone ) );
+			skeletons.set( sourceSkeleton, skeleton );
 
-		clonedMesh.skeleton.bones = sourceBones.map( function ( bone ) {
+		}
 
-			return cloneLookup.get( bone );
-
-		} );
-
-		clonedMesh.bind( clonedMesh.skeleton, clonedMesh.bindMatrix );
+		clonedMesh.bind( skeleton, sourceMesh.bindMatrix );
 
 	} );
 

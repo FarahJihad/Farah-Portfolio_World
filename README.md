@@ -26,6 +26,8 @@ The build writes `dist/` and checks the homepage, case-study routes, and local H
 
 To deploy, select GitHub Actions as the Pages source in the new repository. The workflow builds and publishes `dist/` from `main`. Direct project URLs work as static directories, for example `projects/masari/`.
 
+The same `dist/` serves at the Cloudflare Worker root. With Wrangler authenticated to the existing `farah-portfolio-world` Worker, run `npm run build` and `wrangler deploy` from this checkout. The build supplies cache headers for Cloudflare static assets.
+
 ## Credits
 
 The [3D asset credits](assets/3d-credits.html) document the third-party assets and licenses. Font licenses are included in `assets/farah/fonts/`. Each credited asset retains its own license.

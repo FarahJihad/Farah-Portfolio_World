@@ -4,6 +4,7 @@ import {
 import { GLTFLoader } from "../vendor/loaders/GLTFLoader.js";
 import { KTX2Loader } from "../vendor/loaders/KTX2Loader.js";
 import { MeshoptDecoder } from "../vendor/libs/meshopt_decoder.module.js";
+import { mergeGeometries } from "../vendor/utils/BufferGeometryUtils.js";
 import { projectTranscoder } from "../project-loader.js";
 import { clone as cloneRig } from "../masari/SkeletonUtils.js";
 
@@ -116,10 +117,29 @@ export async function loadPersonalObject(loader, id, definition = personalObject
 
 let sharedRig;
 
+function batchOutfit(model) {
+    const batches = new Map();
+    model.traverse(mesh => {
+        if (!mesh.isSkinnedMesh || !mesh.material.name?.startsWith("Farah • ") || mesh.material.transparent) return;
+        const batch = batches.get(mesh.material);
+        if (batch) batch.push(mesh);
+        else batches.set(mesh.material, [mesh]);
+    });
+    for (const [first, ...parts] of batches.values()) {
+        if (!parts.length || !parts.every(mesh => mesh.parent === first.parent && mesh.skeleton === first.skeleton &&
+            mesh.matrix.equals(first.matrix) && mesh.bindMatrix.equals(first.bindMatrix))) continue;
+        const geometry = mergeGeometries([first.geometry, ...parts.map(mesh => mesh.geometry)]);
+        if (!geometry) continue;
+        first.geometry = geometry;
+        for (const mesh of parts) mesh.removeFromParent();
+    }
+}
+
 async function prepareRig(loader) {
     const { scene: model, animations } = await loader.loadAsync(assetURL("farah-runtime.glb"))
         .catch(() => loader.loadAsync(assetURL("farah-motion.glb")));
     model.updateMatrixWorld(true);
+    batchOutfit(model);
     model.position.y -= new Box3().setFromObject(model, true).min.y;
     const finished = new Set();
     model.traverse(node => {

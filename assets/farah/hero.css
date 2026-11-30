@@ -91,11 +91,6 @@
     transition: opacity .65s ease, translate .75s cubic-bezier(.22, 1, .36, 1);
 }
 
-.world-hero[data-intro="pending"] .world-hero-copy > * {
-    opacity: 0;
-    translate: 0 .8rem;
-}
-
 .world-hero[data-intro="revealed"] .world-hero-roles { transition-delay: 70ms; }
 .world-hero[data-intro="revealed"] .world-hero-description { transition-delay: 130ms; }
 
@@ -168,6 +163,22 @@
 }
 
 .world-hero[data-scene="ready"] .world-hero-canvas { opacity: 1; }
+
+.world-hero-progress {
+    position: absolute;
+    z-index: 1;
+    inset-inline-start: 7.5%;
+    inset-block-end: 1.55rem;
+    inline-size: 4rem;
+    block-size: 2px;
+    border: 0;
+    appearance: none;
+    background: var(--ice-blue);
+    accent-color: var(--dusty-blue);
+}
+.world-hero-progress::-webkit-progress-bar { background: var(--ice-blue); }
+.world-hero-progress::-webkit-progress-value { background: var(--dusty-blue); }
+.world-hero-progress::-moz-progress-bar { background: var(--dusty-blue); }
 
 .world-hero-sr {
     position: absolute;
